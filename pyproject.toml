@@ -16,7 +16,7 @@ calipers = "calipers.cli:main"
 include = ["calipers*"]
 
 [tool.setuptools.package-data]
-calipers = ["gen/fonts/*", "eval/*.yaml", "report/templates/*.html", "demo/*.html", "demo/*.js", "demo/*.css"]
+calipers = ["gen/fonts/*", "eval/*.yaml", "report/templates/*.html", "report/fonts/*", "demo/*.html", "demo/*.js", "demo/*.css"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -25,6 +25,12 @@ import threading
 import time
 from pathlib import Path
 
+
+def _font_css() -> str:
+    from calipers.report.build import font_css
+    return str(font_css()) + "\n"
+
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 
@@ -853,7 +859,7 @@ def render_html(payload: dict, out_html: str | os.PathLike) -> str:
     js = json.dumps(_plain(_js_payload(payload)), ensure_ascii=False, allow_nan=False)
     js = js.replace("</", "<\\/").replace("<!--", "<\\!--")
     html = env.get_template("template.html").render(
-        v=_view(payload), payload_json=js, base_css=(HERE / "base.css").read_text(encoding="utf-8"),
+        v=_view(payload), payload_json=js, base_css=_font_css() + (HERE / "base.css").read_text(encoding="utf-8"),
         caliper_js=(HERE / "caliper.js").read_text(encoding="utf-8"))
     out = Path(out_html)
     out.parent.mkdir(parents=True, exist_ok=True)

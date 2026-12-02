@@ -18,6 +18,12 @@ import json
 import re
 from pathlib import Path
 
+
+def _font_css() -> str:
+    from calipers.report.build import font_css
+    return str(font_css()) + "\n"
+
+
 HERE = Path(__file__).resolve().parent
 _SAFE_RENDER = ("width_px", "height_px", "px_per_mm", "x0_px", "grid_x0_px", "grid_y0_px")
 
@@ -57,7 +63,7 @@ def build_human_page(tasks_dir, out_html, n: int = 20, seed: int = 0) -> str:
     env = Environment(loader=FileSystemLoader(str(HERE)), autoescape=select_autoescape(["html"]))
     html = env.get_template("human.html").render(
         n=len(tasks), tasks_json=js, page_key=key,
-        base_css=(HERE / "base.css").read_text(encoding="utf-8"),
+        base_css=_font_css() + (HERE / "base.css").read_text(encoding="utf-8"),
         caliper_js=(HERE / "caliper.js").read_text(encoding="utf-8"))
     out = Path(out_html)
     out.parent.mkdir(parents=True, exist_ok=True)

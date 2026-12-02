@@ -1,12 +1,13 @@
+/* KREEDA design tokens (deep green on white cards, Plus Jakarta Sans) */
 :root, :root[data-theme="light"] {
   color-scheme: light;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
-  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10);
-  --accent: #257de0; --accent-ink: #1b64be; --accent-wash: rgba(37,125,224,0.12);
-  --good: #0aac23; --good-ink: #006c10; --warning: #fbb315; --critical: #dc3c3d;
-  --right: #257de0; --wrong: #dc3c3d;
+  --page: #f6f8f6; --surface: #ffffff; --ink: #111c2d; --ink-2: #3f4941;
+  --grid: #e7eeff; --axis: #bec9bf; --border: rgba(190,201,191,0.7);
+  --accent: #005532; --accent-ink: #005532; --accent-wash: rgba(0,85,50,0.10);
+  --good: #136f45; --good-ink: #0f5132; --warning: #f59e0b; --critical: #ba1a1a;
+  --right: #136f45; --wrong: #ba1a1a;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -19,17 +20,18 @@
 html { font-size: 17px; }
 body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font); line-height: 1.45; }
 .wrap { max-width: 1260px; margin: 0 auto; padding: 14px 20px 40px; }
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin: 14px 0; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; margin: 18px 0; box-shadow: 0 1px 2px rgba(17,28,45,0.05); }
 .card-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
-.card-head h2 { font-size: 1.15rem; margin: 0; font-weight: 650; }
+.card-head h2 { font-size: 1.1rem; margin: 0; font-weight: 600; }
 .step { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; align-items: center; justify-content: center;
   background: var(--accent); color: #fff; font-weight: 700; font-size: 0.85rem; flex: none; align-self: center; }
 .sub, .muted { color: var(--ink-2); }
 .sub { font-size: 0.9rem; margin: 0; }
-.btn { font: inherit; font-weight: 600; border-radius: 8px; padding: 7px 14px; border: 1px solid var(--axis);
+.btn { font: inherit; font-weight: 600; font-size: 0.85rem; border-radius: 8px; padding: 7px 14px; border: 1px solid var(--axis);
   background: var(--surface); color: var(--ink); cursor: pointer; }
-.btn:hover { border-color: var(--ink-2); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; border-radius: 999px; padding: 9px 20px; }
+.btn.primary:hover { background: #0f5132; color: #fff; }
 .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .cal-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 input[type=checkbox], input[type=radio] { accent-color: var(--accent); width: 17px; height: 17px; vertical-align: -3px; }
@@ -42,22 +44,22 @@ input[type=checkbox], input[type=radio] { accent-color: var(--accent); width: 17
 .cal-img { display: block; width: 100%; height: auto; border-radius: 4px; -webkit-user-drag: none; }
 .cal-svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .cal-halo { stroke: rgba(255,255,255,0.85); stroke-width: 5; }
-.cal-stroke { stroke: #1b64be; stroke-width: 2; stroke-linecap: round; }
+.cal-stroke { stroke: #0369a1; stroke-width: 2; stroke-linecap: round; }
 .cal-stroke.cal-line { stroke-width: 1.75; }
 .cal-stroke.cal-line.is-active { stroke-width: 2.75; }
 .cal-stroke.cal-bridge { stroke-width: 2; }
 .cal-stroke.cal-level { stroke: #6a4ce2; stroke-width: 1.5; }
 .cal-halo.cal-ghost { stroke: none; }
-.cal-stroke.cal-ghost { stroke: rgba(27,100,190,0.45); stroke-width: 1.5; }
-.cal-handle { fill: #fff; stroke: #1b64be; stroke-width: 2; vector-effect: non-scaling-stroke; }
-.cal-handle.is-active { fill: #1b64be; }
-.cal-letter { fill: #1b64be; font-family: var(--font); font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.cal-stroke.cal-ghost { stroke: rgba(3,105,161,0.45); stroke-width: 1.5; }
+.cal-handle { fill: #fff; stroke: #0369a1; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.cal-handle.is-active { fill: #0369a1; }
+.cal-letter { fill: #0369a1; font-family: var(--font); font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
 .cal-tag { position: absolute; transform: translate(-50%, calc(-100% - 8px)); line-height: 1.15; pointer-events: none;
-  background: rgba(255,255,255,0.94); color: #191919; border: 1.5px solid #1b64be; border-radius: 6px; padding: 3px 8px;
+  background: rgba(255,255,255,0.94); color: #191919; border: 1.5px solid #0369a1; border-radius: 6px; padding: 3px 8px;
   white-space: nowrap; font-variant-numeric: tabular-nums; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
 .cal-tag-main { font-weight: 700; font-size: 1.05rem; }
 .cal-tag-sub { font-size: 0.85rem; color: #444; margin-left: 8px; }
-.cal-loupe { position: absolute; z-index: 20; border-radius: 50%; border: 2px solid #1b64be; pointer-events: none;
+.cal-loupe { position: absolute; z-index: 20; border-radius: 50%; border: 2px solid #0369a1; pointer-events: none;
   box-shadow: 0 4px 16px rgba(0,0,0,0.28); background: #fff; }
 .readout { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 12px 0 8px; }
 .ro { border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; }

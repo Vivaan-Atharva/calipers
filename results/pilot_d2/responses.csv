@@ -263,3 +263,6 @@ gemini-3.8-flash,F7-d2-6000204,0,ok,0,F7,"To determine the number of premature v
 Therefore, there are no premature ventricular complexes present on this strip.
 
 ANSWER: 0",0,1,stop,
+gemini-3.8-flash,F8-d2-7000201,0,error,,F8,,111.5,,error,transient: HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later. (after 2 attempt(s))
+gemini-3.8-flash,F8-d2-7000202,0,error,,F8,,0.23,,error,transient: HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later. (after 2 attempt(s))
+gemini-3.8-flash,F8-d2-7000203,0,error,,F8,,203.6,,error,transient: HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later. (after 2 attempt(s))

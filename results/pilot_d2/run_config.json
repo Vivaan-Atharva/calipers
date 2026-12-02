@@ -223,6 +223,28 @@
      "notes": []
     }
    }
+  },
+  {
+   "started_utc": "2026-12-02T08:03:39.316994+00:00",
+   "finished_utc": "2026-12-02T08:17:05.159900+00:00",
+   "models": [
+    "gemini-3.8-flash"
+   ],
+   "summary": {
+    "gemini-3.8-flash": {
+     "model": "gemini-3.8-flash",
+     "planned": 24,
+     "cached": 17,
+     "called": 7,
+     "ok": 0,
+     "truncated": 0,
+     "errors": 7,
+     "attempts": 14,
+     "remaining": 7,
+     "stopped_reason": "",
+     "notes": []
+    }
+   }
   }
  ]
 }

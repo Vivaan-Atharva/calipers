@@ -185,6 +185,8 @@ about measurement from images, not clinical claims.
 
 NeuroKit2 (ECG delineation for V1), Tesseract via pytesseract (V3), NumPy, SciPy, Pillow,
 pandas, Jinja2, httpx. DejaVu fonts are vendored (licence in `calipers/gen/fonts/`).
+The report and demo pages follow the team's KREEDA UI design (deep green on white cards) and embed
+Plus Jakarta Sans (SIL Open Font License, licence in `calipers/report/fonts/`), so they work offline.
 
 ## Manual interventions
 
@@ -210,4 +212,4 @@ own free API keys.
 
 ## Team
 
-ByteMe: Vivaan Atharva (team lead).
+ByteMe: Vivaan Atharva (team lead) and Dhanush S S.

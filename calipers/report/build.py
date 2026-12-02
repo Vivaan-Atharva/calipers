@@ -129,6 +129,22 @@ def _col_path(x: float, base: float, w: float, h: float, r: float = 4.0) -> str:
             f"h{w - 2 * r:.1f}a{r:.1f},{r:.1f} 0 0 1 {r:.1f},{r:.1f}v{h - r:.1f}z")
 
 
+FONT_DIR = Path(__file__).resolve().parent / "fonts"
+
+
+def font_css() -> Markup:
+    """Plus Jakarta Sans (SIL OFL), embedded so the report stays one offline file."""
+    import base64
+    rules = []
+    for w in (400, 600, 700, 800):
+        f = FONT_DIR / f"plus-jakarta-sans-latin-{w}-normal.woff2"
+        if f.exists():
+            b64 = base64.b64encode(f.read_bytes()).decode()
+            rules.append(f'@font-face {{ font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: {w}; '
+                         f'font-display: swap; src: url(data:font/woff2;base64,{b64}) format("woff2"); }}')
+    return Markup("\n".join(rules))
+
+
 def _svg(w: float, h: float, title: str, body: Iterable[str]) -> Markup:
     tid = "t" + hashlib.sha1(f"{title}{w}{h}".encode()).hexdigest()[:8]
     return Markup(
@@ -864,6 +880,7 @@ def build_report(results_dir: str | Path, tasks_dir: str | Path, out_html: str |
     }
     env = Environment(loader=FileSystemLoader(str(TEMPLATES)), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
+    ctx["font_css"] = font_css()
     out_html.write_text(env.get_template("report.html").render(**ctx), encoding="utf-8")
     return out_html
 
