@@ -1,0 +1,142 @@
+{
+  "categories": {
+    "calibration_trap": "Used the standard 25 mm/s or 10 mm/mV instead of the setting printed on the strip",
+    "raw_qt": "Gave the uncorrected QT instead of QTc",
+    "bazett_misapplied": "Applied Bazett wrongly (QT/RR or QT x sqrt(RR))",
+    "sign_flip": "Right size, wrong sign (elevation vs depression)",
+    "missed_st_shift": "Said the ST segment is on the baseline when it is shifted",
+    "box_rule_rate": "Rate from the 300 / big-boxes rule, rounded to a whole box",
+    "six_second_count": "Rate from counting beats in the strip (x10 at 6 s, x20 at 3 s)",
+    "factor_of_2": "Off by a factor of 2 (half or double)",
+    "box_size_slip": "Off by a factor of 5 (small vs big box)",
+    "counted_all_beats": "Counted every beat as a PVC",
+    "missed_pvc": "Counted too few PVCs",
+    "extra_pvc": "Counted too many PVCs",
+    "pr_misread": "Measured PR on the wrong side of 200 ms (rule applied correctly to a wrong measurement)",
+    "rule_misapplied": "Measured PR correctly but drew the wrong yes/no conclusion",
+    "label_unexplained": "Wrong yes/no with no PR measurement stated",
+    "near_miss": "Within 2x the tolerance",
+    "gross_error": "More than 2x the tolerance off, no pattern found",
+    "unparsed": "No usable ANSWER line"
+  },
+  "by_model": {
+    "gemini-3.5-flash-lite": {
+      "wrong": 15,
+      "graded": 24,
+      "counts": {
+        "gross_error": 9,
+        "near_miss": 2,
+        "box_rule_rate": 1,
+        "factor_of_2": 1,
+        "label_unexplained": 1,
+        "sign_flip": 1
+      }
+    },
+    "groq-qwen3.8-27b": {
+      "wrong": 8,
+      "graded": 20,
+      "counts": {
+        "gross_error": 3,
+        "near_miss": 2,
+        "factor_of_2": 1,
+        "box_rule_rate": 1,
+        "extra_pvc": 1
+      }
+    },
+    "nemotron-3.5-super-vl": {
+      "wrong": 16,
+      "graded": 24,
+      "counts": {
+        "near_miss": 4,
+        "missed_st_shift": 3,
+        "gross_error": 2,
+        "box_rule_rate": 2,
+        "factor_of_2": 2,
+        "pr_misread": 1,
+        "extra_pvc": 1,
+        "box_size_slip": 1
+      }
+    }
+  },
+  "by_family": {
+    "gemini-3.5-flash-lite": {
+      "F1": {
+        "gross_error": 1,
+        "box_rule_rate": 1
+      },
+      "F2": {
+        "near_miss": 1,
+        "gross_error": 1
+      },
+      "F3": {
+        "near_miss": 1,
+        "factor_of_2": 1
+      },
+      "F4": {
+        "gross_error": 3
+      },
+      "F5": {
+        "label_unexplained": 1
+      },
+      "F6": {
+        "gross_error": 1,
+        "sign_flip": 1
+      },
+      "F8": {
+        "gross_error": 3
+      }
+    },
+    "groq-qwen3.8-27b": {
+      "F1": {
+        "factor_of_2": 1,
+        "box_rule_rate": 1
+      },
+      "F2": {
+        "near_miss": 1,
+        "gross_error": 1
+      },
+      "F3": {
+        "near_miss": 1
+      },
+      "F6": {
+        "gross_error": 1
+      },
+      "F7": {
+        "extra_pvc": 1
+      },
+      "F8": {
+        "gross_error": 1
+      }
+    },
+    "nemotron-3.5-super-vl": {
+      "F1": {
+        "box_rule_rate": 2,
+        "gross_error": 1
+      },
+      "F2": {
+        "near_miss": 2
+      },
+      "F3": {
+        "near_miss": 1,
+        "factor_of_2": 1
+      },
+      "F4": {
+        "gross_error": 1,
+        "near_miss": 1
+      },
+      "F5": {
+        "pr_misread": 1
+      },
+      "F6": {
+        "missed_st_shift": 3
+      },
+      "F7": {
+        "extra_pvc": 1
+      },
+      "F8": {
+        "box_size_slip": 1,
+        "factor_of_2": 1
+      }
+    }
+  }
+}

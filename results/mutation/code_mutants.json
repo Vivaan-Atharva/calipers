@@ -1,0 +1,198 @@
+{
+  "layer": "code",
+  "n_mutants": 19,
+  "killed": 19,
+  "score": 1.0,
+  "mutants": [
+    {
+      "mid": "M01",
+      "path": "calipers/gen/signal.py",
+      "old": "qtc = qt / math.sqrt(rr_s)",
+      "new": "qtc = qt / rr_s",
+      "what": "Truth: Bazett without the square root",
+      "status": "killed",
+      "detail": "1 failed, 31 passed in 1.47s",
+      "seconds": 2.0
+    },
+    {
+      "mid": "M02",
+      "path": "calipers/gen/signal.py",
+      "old": "qt = mean_ms(lambda b: b.t_end - b.qrs_on)",
+      "new": "qt = mean_ms(lambda b: b.t_end - b.j)",
+      "what": "Truth: QT measured from the J point",
+      "status": "killed",
+      "detail": "1 failed, 31 passed in 1.45s",
+      "seconds": 2.0
+    },
+    {
+      "mid": "M03",
+      "path": "calipers/gen/signal.py",
+      "old": "rate = 60.0 / rr_s if rrs else nan",
+      "new": "rate = 50.0 / rr_s if rrs else nan",
+      "what": "Truth: wrong rate constant",
+      "status": "killed",
+      "detail": "1 failed, 31 passed in 1.43s",
+      "seconds": 1.9
+    },
+    {
+      "mid": "M04",
+      "path": "calipers/gen/families.py",
+      "old": "return round(max(TOL_RATE_ABS_BPM, TOL_RATE_REL * rate_bpm), 3)",
+      "new": "return round(TOL_RATE_ABS_BPM, 3)",
+      "what": "Families: rate tolerance loses its 8 % term",
+      "status": "killed",
+      "detail": "1 failed, 703 passed in 10.64s",
+      "seconds": 11.7
+    },
+    {
+      "mid": "M05",
+      "path": "calipers/gen/families.py",
+      "old": "label = \"yes\" if truth.pr_ms > F5_THRESHOLD_MS else \"no\"",
+      "new": "label = \"yes\" if truth.pr_ms < F5_THRESHOLD_MS else \"no\"",
+      "what": "Families: AV-block rule inverted",
+      "status": "killed",
+      "detail": "1 failed, 701 passed in 11.03s",
+      "seconds": 12.1
+    },
+    {
+      "mid": "M06",
+      "path": "calipers/gen/families.py",
+      "old": "<= question.tolerance_abs + 1e-9",
+      "new": "<= 2 * question.tolerance_abs + 1e-9",
+      "what": "Grading: tolerance doubled",
+      "status": "killed",
+      "detail": "1 failed, 719 passed in 10.40s",
+      "seconds": 11.2
+    },
+    {
+      "mid": "M07",
+      "path": "calipers/gen/families.py",
+      "old": "round(truth.st_mv * a_scale, 3), \"mV\"",
+      "new": "round(truth.st_mv / a_scale, 3), \"mV\"",
+      "what": "Families: naive ST reading computed the wrong way round",
+      "status": "killed",
+      "detail": "1 failed, 709 passed in 10.92s",
+      "seconds": 12.1
+    },
+    {
+      "mid": "M08",
+      "path": "calipers/gen/families.py",
+      "old": "if abs(truth.qtc_ms - truth.qt_ms) < QTC_MIN_GAP_MS:",
+      "new": "if False:",
+      "what": "Fairness: QTc questions where raw QT would pass are no longer excluded",
+      "status": "killed",
+      "detail": "1 failed, 700 passed in 10.50s",
+      "seconds": 11.6
+    },
+    {
+      "mid": "M09",
+      "path": "calipers/gen/render.py",
+      "old": "return f\"Lead II   {speed_mm_s:g} mm/s   {gain_mm_mv:g} mm/mV\"",
+      "new": "return \"Lead II   25 mm/s   10 mm/mV\"",
+      "what": "Render: header always prints the standard setting",
+      "status": "killed",
+      "detail": "1 failed, 482 passed in 1.94s",
+      "seconds": 2.5
+    },
+    {
+      "mid": "M10",
+      "path": "calipers/types.py",
+      "old": "return self.x0_px + (t_s - self.trace_t0_s) * self.speed_mm_s * self.px_per_mm",
+      "new": "return self.x0_px + (t_s - self.trace_t0_s) * 25.0 * self.px_per_mm",
+      "what": "Geometry: time axis ignores paper speed",
+      "status": "killed",
+      "detail": "1 failed, 482 passed in 1.79s",
+      "seconds": 2.2
+    },
+    {
+      "mid": "M11",
+      "path": "calipers/types.py",
+      "old": "return self.y0_px - mv * self.gain_mm_mv * self.px_per_mm",
+      "new": "return self.y0_px - mv * 10.0 * self.px_per_mm",
+      "what": "Geometry: voltage axis ignores gain",
+      "status": "killed",
+      "detail": "1 failed, 502 passed in 3.84s",
+      "seconds": 4.4
+    },
+    {
+      "mid": "M12",
+      "path": "calipers/eval/parse.py",
+      "old": "        found = rest\n",
+      "new": "        found = found or rest\n",
+      "what": "Parser: takes the FIRST ANSWER line instead of the last",
+      "status": "killed",
+      "detail": "1 failed, 539 passed in 9.44s",
+      "seconds": 10.3
+    },
+    {
+      "mid": "M13",
+      "path": "calipers/eval/parse.py",
+      "old": "and says_down and x > 0:",
+      "new": "and False and x > 0:",
+      "what": "Parser: 'depression' no longer makes the value negative",
+      "status": "killed",
+      "detail": "1 failed, 556 passed in 9.85s",
+      "seconds": 10.8
+    },
+    {
+      "mid": "M14",
+      "path": "calipers/certify/stats.py",
+      "old": "    if hi < 0.5:\n        return HARD",
+      "new": "    if hi < 0.6:\n        return HARD",
+      "what": "Certificate: HARD threshold moved to 0.6",
+      "status": "killed",
+      "detail": "1 failed, 7 passed in 1.42s",
+      "seconds": 2.0
+    },
+    {
+      "mid": "M15",
+      "path": "calipers/certify/stats.py",
+      "old": "return float(hypergeom.cdf(thr, n, k, draws))",
+      "new": "return float(hypergeom.cdf(thr - 1, n, k, draws))",
+      "what": "Flip audit: off-by-one in the hypergeometric tail",
+      "status": "killed",
+      "detail": "1 failed, 12 passed in 1.45s",
+      "seconds": 2.1
+    },
+    {
+      "mid": "M16",
+      "path": "calipers/validate/nk_check.py",
+      "old": "hi = min(tol + max(0.0, b), MARGIN_CAP * tol)",
+      "new": "hi = 10 * tol",
+      "what": "V1: NeuroKit2 agreement window made 10x too lenient",
+      "status": "killed",
+      "detail": "1 failed, 744 passed in 17.40s",
+      "seconds": 18.5
+    },
+    {
+      "mid": "M17",
+      "path": "calipers/validate/pixel_check.py",
+      "old": "bres[\"ok\"] = abs(val - ans) <= tol",
+      "new": "bres[\"ok\"] = True",
+      "what": "V2: pixel re-measurement always agrees",
+      "status": "killed",
+      "detail": "1 failed, 742 passed in 17.11s",
+      "seconds": 18.1
+    },
+    {
+      "mid": "M18",
+      "path": "calipers/validate/ocr_check.py",
+      "old": "ok = abs(speed - float(meta.speed_mm_s)) < 1e-6",
+      "new": "ok = True or abs(speed - float(meta.speed_mm_s)) < 1e-6",
+      "what": "V3: OCR mismatch ignored",
+      "status": "killed",
+      "detail": "1 failed, 745 passed in 17.74s",
+      "seconds": 18.7
+    },
+    {
+      "mid": "M19",
+      "path": "calipers/certify/failures.py",
+      "old": "if fam == \"F8\" and _near(x, _f(task.get(\"naive_answer\")), t):",
+      "new": "if False:",
+      "what": "Failure analysis: calibration-trap category never assigned",
+      "status": "killed",
+      "detail": "1 failed, 612 passed in 9.73s",
+      "seconds": 10.7
+    }
+  ]
+}

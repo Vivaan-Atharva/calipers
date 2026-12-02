@@ -1,0 +1,144 @@
+{
+ "eval_version": "0.1.0",
+ "prompt_version": "p1",
+ "tasks_jsonl": "tasks/pilot_d1/tasks.jsonl",
+ "tasks_sha256": "4f80882c3c16bcfbc7f398358a940ce0d86c71a0c87d437aa9df6560db2fa18c",
+ "n_tasks": 24,
+ "n_runs": 1,
+ "order": "breadth",
+ "text_only": false,
+ "limit": null,
+ "run_idx_note": "run_idx enters only the cache key; the prompt is identical across runs and no randomness is added. Temperature-0 providers may return identical replies (see determinism).",
+ "models": {
+  "gemini-3.5-flash-lite": {
+   "key": "g35l",
+   "provider": "gemini",
+   "model_id": "gemini-3.5-flash-lite",
+   "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+   "settings": {
+    "thinking_level": "high",
+    "max_output_tokens": 65536,
+    "media_resolution": "MEDIA_RESOLUTION_HIGH",
+    "temperature": "not sent (API default 1.0; Google recommends keeping it for Gemini 3)",
+    "api": "generateContent v1beta"
+   },
+   "key_slots": [
+    "GEMINI_API_KEY",
+    "GEMINI_API_KEY_2"
+   ],
+   "rpm": 10,
+   "rpd": 500,
+   "tpd": null,
+   "quota_tz": "America/Los_Angeles",
+   "replaces": null,
+   "docs": [
+    "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite"
+   ]
+  },
+  "groq-qwen3.8-27b": {
+   "key": "gq27",
+   "provider": "groq",
+   "model_id": "qwen/qwen3.8-27b",
+   "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+   "settings": {
+    "temperature": 0,
+    "max_completion_tokens": 5000,
+    "reasoning_effort": "none"
+   },
+   "key_slots": [
+    "GROQ_API_KEY"
+   ],
+   "rpm": 2,
+   "rpd": 1000,
+   "tpd": 200000,
+   "quota_tz": "UTC",
+   "replaces": "meta-llama/llama-4-scout-17b-16e-instruct (shut down on Groq 2026-07-17)",
+   "docs": [
+    "https://console.groq.com/docs/model/qwen/qwen3.8-27b",
+    "https://console.groq.com/docs/deprecations"
+   ]
+  },
+  "nemotron-3.5-super-vl": {
+   "key": "nemo",
+   "provider": "openrouter",
+   "model_id": "nvidia/nemotron-3.5-super-vl:free",
+   "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+   "settings": {
+    "temperature": 0,
+    "max_tokens": 16384,
+    "reasoning": {
+     "enabled": true
+    }
+   },
+   "key_slots": [
+    "OPENROUTER_API_KEY"
+   ],
+   "rpm": 15,
+   "rpd": 50,
+   "tpd": null,
+   "quota_tz": "UTC",
+   "replaces": null,
+   "docs": [
+    "https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free",
+    "https://openrouter.ai/docs/api/reference/limits"
+   ]
+  }
+ },
+ "determinism": {},
+ "invocations": [
+  {
+   "started_utc": "2026-11-28T12:20:33.243192+00:00",
+   "finished_utc": "2026-11-28T12:50:03.960962+00:00",
+   "models": [
+    "gemini-3.5-flash-lite",
+    "groq-qwen3.8-27b",
+    "nemotron-3.5-super-vl"
+   ],
+   "summary": {
+    "gemini-3.5-flash-lite": {
+     "model": "gemini-3.5-flash-lite",
+     "planned": 24,
+     "cached": 0,
+     "called": 24,
+     "ok": 24,
+     "truncated": 0,
+     "errors": 0,
+     "attempts": 24,
+     "remaining": 0,
+     "stopped_reason": "",
+     "notes": []
+    },
+    "groq-qwen3.8-27b": {
+     "model": "groq-qwen3.8-27b",
+     "planned": 24,
+     "cached": 0,
+     "called": 24,
+     "ok": 20,
+     "truncated": 6,
+     "errors": 4,
+     "attempts": 60,
+     "remaining": 4,
+     "stopped_reason": "",
+     "notes": [
+      "truncated replies present: raise the output cap and re-run the model"
+     ]
+    },
+    "nemotron-3.5-super-vl": {
+     "model": "nemotron-3.5-super-vl",
+     "planned": 24,
+     "cached": 0,
+     "called": 24,
+     "ok": 24,
+     "truncated": 1,
+     "errors": 0,
+     "attempts": 24,
+     "remaining": 0,
+     "stopped_reason": "",
+     "notes": [
+      "truncated replies present: raise the output cap and re-run the model"
+     ]
+    }
+   }
+  }
+ ]
+}

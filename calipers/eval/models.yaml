@@ -1,0 +1,120 @@
+# Calipers model registry. The left-hand key is what you pass to --models (names/aliases work too).
+# Verified against provider docs on 2026-11-27 (URLs in each adapter module and EVAL.md).
+# Limits are free-tier figures; confirm in each console. Provider 429s are authoritative;
+# rpd/tpd here are local guards persisted in budget.json.
+# Any change under `settings` changes the cache key, so affected items are re-run.
+
+defaults:
+  max_tries: 5
+
+models:
+  g38:
+    name: gemini-3.8-flash
+    provider: gemini
+    model_id: gemini-3.8-flash
+    key_envs: [GEMINI_API_KEY, GEMINI_API_KEY_2]   # one free project per teammate; rotate on exhaustion
+    quota_tz: America/Los_Angeles                   # RPD resets midnight Pacific = 13:30 IST (PST)
+    rpm: 5
+    rpd: 20                                         # per project (key slot)
+    est_tokens_per_request: 12000
+    timeout_s: 900                    # high thinking can run past 5 min on one strip
+    max_tries: 2                      # a timed-out request is usually still counted against the 20/day
+    settings:
+      thinking_level: high            # low|medium|high; `minimal` is an error on 3.8 Flash
+      max_output_tokens: 65536        # documented max; thinking tokens share this budget
+      media_resolution: MEDIA_RESOLUTION_HIGH   # 1120 tokens/image, doc-recommended for detail
+      temperature: null               # not sent: Google strongly recommends default 1.0 on Gemini 3
+    docs:
+      - https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash
+      - https://ai.google.dev/gemini-api/docs/generate-content/whats-new-gemini-3.8
+
+  g35l:
+    name: gemini-3.5-flash-lite
+    provider: gemini
+    model_id: gemini-3.5-flash-lite
+    key_envs: [GEMINI_API_KEY, GEMINI_API_KEY_2]
+    quota_tz: America/Los_Angeles
+    rpm: 10
+    rpd: 500
+    est_tokens_per_request: 8000
+    timeout_s: 300
+    settings:
+      thinking_level: high            # model default is minimal; SPEC asks for the highest level
+      max_output_tokens: 65536
+      media_resolution: MEDIA_RESOLUTION_HIGH
+      temperature: null
+    docs:
+      - https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite
+
+  gq27:
+    name: groq-qwen3.8-27b
+    provider: groq
+    model_id: qwen/qwen3.8-27b
+    aliases: [scout]
+    replaces: "meta-llama/llama-4-scout-17b-16e-instruct (shut down on Groq 2026-07-17)"
+    key_envs: [GROQ_API_KEY]
+    quota_tz: UTC
+    rpm: 2                     # API allows 30 RPM, but 8K TPM binds (each image = 2048 tokens)
+    rpd: 1000
+    tpd: 200000                # binds first: roughly 60-70 requests/day
+    est_tokens_per_request: 3000
+    timeout_s: 120
+    settings:
+      temperature: 0
+      max_completion_tokens: 5000   # kept under the 8K TPM in case the cap is counted up front
+      reasoning_effort: none        # instruct mode, like Scout (no reasoning)
+    docs:
+      - https://console.groq.com/docs/model/qwen/qwen3.8-27b
+      - https://console.groq.com/docs/deprecations
+
+  qwen:
+    name: qwen3-vl:8b
+    provider: ollama
+    model_id: qwen3-vl:8b
+    host_env: OLLAMA_HOST          # default http://localhost:11434; Docker: http://host.docker.internal:11434
+    base_url: http://localhost:11434
+    quota_tz: UTC
+    timeout_s: 900
+    max_tries: 2
+    settings:
+      temperature: 0
+      num_predict: 8192            # includes thinking tokens if the model thinks
+      think: null                  # not sent; set true/false only if `ollama show` lists thinking
+      keep_alive: 30m              # not part of the cache key
+    docs:
+      - https://docs.ollama.com/api/chat
+      - https://ollama.com/library/qwen3-vl
+
+  nemo:
+    name: nemotron-3.5-super-vl
+    provider: openrouter
+    model_id: nvidia/nemotron-3.5-super-vl:free
+    key_envs: [OPENROUTER_API_KEY]
+    quota_tz: UTC
+    rpm: 15                        # free models: 20 RPM
+    rpd: 50                        # 1,000 once >= 10 credits have been purchased
+    est_tokens_per_request: 8000
+    timeout_s: 300
+    settings:
+      temperature: 0               # no vendor guidance found; NVIDIA examples use 1.0 / top_p 0.95
+      max_tokens: 16384            # reasoning + answer share this budget
+      reasoning: {enabled: true}   # on by default for this model
+    docs:
+      - https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free
+      - https://openrouter.ai/docs/api/reference/limits
+
+  # Placeholders, only if organiser credits arrive. Model IDs NOT verified.
+  haiku:
+    name: claude-haiku-5.5
+    provider: anthropic
+    model_id: claude-haiku-5-5
+    enabled: false
+    key_envs: [ANTHROPIC_API_KEY]
+    notes: placeholder; adapter not implemented
+  oai-small:
+    name: openai-small
+    provider: openai
+    model_id: gpt-6-luna
+    enabled: false
+    key_envs: [OPENAI_API_KEY]
+    notes: placeholder; adapter not implemented

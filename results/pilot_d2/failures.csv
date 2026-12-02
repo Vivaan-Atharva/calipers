@@ -1,0 +1,128 @@
+model,task_id,run_idx,family,sub,category,parsed,answer,response_tail
+gemini-3.8-flash,F1-d2-0000201,0,F1,,box_rule_rate,150,131.3,":
+     $$\text{R-R interval} = 10\text{ mm} \times 0.04\text{ s/mm} = 0.40\text{ seconds}$$
+
+3. **Heart Rate Calculation**:
+   $$\text{Heart Rate} = \frac{60}{\text{R-R interval in seconds}} = \frac{60}{0.40} = 150\text{ bpm}$$
+
+ANSWER: 150"
+gemini-3.8-flash,F1-d2-0000202,0,F1,,box_rule_rate,150,112.5,").
+   - $\text{R-R interval} = 10\text{ mm} \times 0.04\text{ s/mm} = 0.40\text{ seconds}$.
+
+3. **Heart Rate Calculation:**
+   $$\text{Heart Rate} = \frac{60}{\text{R-R interval in seconds}} = \frac{60}{0.40} = 150\text{ bpm}$$
+
+ANSWER: 150"
+gemini-3.8-flash,F2-d2-1000201,0,F2,,gross_error,160,240.9,"eat 1 or Beat 6), the distance from the onset of the P wave to the onset of the QRS complex spans exactly $4\text{ small squares}$ ($4\text{ mm}$).
+   - $4\text{ small squares} \times 40\text{ ms/small square} = 160\text{ ms}$.
+
+ANSWER: 160"
+gemini-3.8-flash,F2-d2-1000203,0,F2,,near_miss,160,133.9,"re}$ after the preceding major grid line, spanning exactly $4\text{ small squares}$ ($4\text{ mm}$) to the onset of the QRS complex.
+   - $\text{PR interval} = 4\text{ small squares} \times 40\text{ ms/square} = 160\text{ ms}$.
+
+ANSWER: 160"
+gemini-3.8-flash,F5-d2-4000203,0,F5,,label_unexplained,no,yes,"text{ to }170\text{ ms}$, which is well within the normal limit of $120\text{ to }200\text{ ms}$ ($< 5\text{ small boxes}$).
+
+Since the PR interval does not exceed $200\text{ ms}$, this strip does not show first-degree AV block.
+
+ANSWER: no"
+gemini-3.8-flash,F6-d2-5000201,0,F6,,missed_st_shift,0,1.0,"oving $1.5\text{ mm}$ ($60\text{ ms}$) to the right of the J point, the ST segment is completely flat and isoelectric, lying directly on the same horizontal baseline as the PR segment.
+   - There is no ST elevation or depression.
+
+ANSWER: 0"
+groq-qwen3.8-27b,F1-d2-0000201,0,F1,,stock_answer,50,131.3,"ds/small square = **1.2 seconds**
+
+---
+
+**Step 3: Calculate heart rate**
+
+> Heart Rate = 60 / 1.2 = **50 bpm**
+
+---
+
+This is a slow heart rate (bradycardia), but the calculation is straightforward based on the measured interval.
+
+ANSWER: 50"
+groq-qwen3.8-27b,F1-d2-0000202,0,F1,,stock_answer,50,112.5," seconds**
+
+---
+
+**Step 3: Calculate heart rate**
+
+HR = 60 / 1.2 = **50 bpm**
+
+---
+
+**Verification with another pair:**
+
+Check the next R-R interval — also ~30 small squares → same result.
+
+Consistent across multiple beats.
+
+---
+
+ANSWER: 50"
+groq-qwen3.8-27b,F1-d2-0000203,0,F1,,stock_answer,50,61.5,"ll squares).
+
+So, R-R interval = 30 small squares × 0.04 sec/square = **1.2 seconds**
+
+*(Alternatively, 6 large squares × 0.2 sec = 1.2 sec — same result.)*
+
+---
+
+**Step 3: Calculate heart rate**
+
+HR = 60 / 1.2 = **50 bpm**
+
+---
+
+ANSWER: 50"
+groq-qwen3.8-27b,F2-d2-1000201,0,F2,,stock_answer,160,240.9,"ts exactly on the 4th vertical grid line after the start of the P wave.
+    *   So, the measurement is 4 small squares.
+
+    *   $\text{Calculation: } 4 \text{ small squares} \times 40 \text{ ms/small square} = 160 \text{ ms}$.
+
+ANSWER: 160"
+groq-qwen3.8-27b,F2-d2-1000202,0,F2,,stock_answer,160,204.0," measuring the distance from the onset of the P wave to the onset of the QRS complex on the clearer bottom strip.
+    3.  The distance spans approximately 4 small squares.
+    4.  Calculation: 4 squares × 40 ms/square = 160 ms.
+
+ANSWER: 160"
+groq-qwen3.8-27b,F2-d2-1000203,0,F2,,stock_answer,160,133.9,"m the end of the P wave to the start of the QRS is about 1.5 to 2 small squares. The P wave itself is about 2 to 2.5 small squares wide.
+    Total = $2.5 + 1.5 = 4$ small squares.
+    So, 160 ms seems the most accurate reading.
+
+ANSWER: 160"
+groq-qwen3.8-27b,F3-d2-2000202,0,F3,,stock_answer,80,168.3," a vertical line.
+    The next vertical line is 1 square away.
+    The QRS is still going.
+    The next vertical line is 2 squares away.
+    The QRS seems to end right around there.
+    So, 2 squares.
+    $2 \times 40 = 80$.
+
+    ANSWER: 80"
+groq-qwen3.8-27b,F3-d2-2000203,0,F3,,stock_answer,80,124.4,"*   Comparing the QRS width to the calibration box width (5mm).
+    *   The QRS width is roughly $2/5$ of the calibration box width.
+    *   $2/5 \times 200 \text{ ms} = 80 \text{ ms}$.
+
+    *   This confirms the 80 ms estimate.
+
+ANSWER: 80"
+groq-qwen3.8-27b,F6-d2-5000201,0,F6,,missed_st_shift,0,1.0,"ouble check.
+- Baseline: The flat line before the P wave.
+- J point: End of the QRS complex.
+- 60ms later: 1.5 small squares to the right.
+- Vertical position: It aligns perfectly with the baseline.
+
+So, the ST deviation is 0 mm.
+
+ANSWER: 0"
+groq-qwen3.8-27b,F6-d2-5000202,0,F6,,near_miss,-1,-2.0,"line.
+            *   $1.5$ small squares to the right.
+            *   The trace is on the grid line *below* the baseline.
+            *   So, $-1 \text{ mm}$.
+
+    *   Conclusion: The ST segment is depressed by $1 \text{ mm}$.
+
+ANSWER: -1"

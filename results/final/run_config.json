@@ -1,0 +1,114 @@
+{
+ "eval_version": "0.1.0",
+ "prompt_version": "p1",
+ "tasks_jsonl": "tasks/final/tasks.jsonl",
+ "tasks_sha256": "a7958a7b8978e8f506bcc60d994280eedc91e97f7015d03f95290a91dfe47fe7",
+ "n_tasks": 112,
+ "n_runs": 10,
+ "order": "depth",
+ "text_only": false,
+ "limit": null,
+ "run_idx_note": "run_idx enters only the cache key; the prompt is identical across runs and no randomness is added. Temperature-0 providers may return identical replies (see determinism).",
+ "models": {
+  "gemini-3.5-flash-lite": {
+   "key": "g35l",
+   "provider": "gemini",
+   "model_id": "gemini-3.5-flash-lite",
+   "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+   "settings": {
+    "thinking_level": "high",
+    "max_output_tokens": 65536,
+    "media_resolution": "MEDIA_RESOLUTION_HIGH",
+    "temperature": "not sent (API default 1.0; Google recommends keeping it for Gemini 3)",
+    "api": "generateContent v1beta"
+   },
+   "key_slots": [
+    "GEMINI_API_KEY",
+    "GEMINI_API_KEY_2"
+   ],
+   "rpm": 10,
+   "rpd": 500,
+   "tpd": null,
+   "quota_tz": "America/Los_Angeles",
+   "replaces": null,
+   "docs": [
+    "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite"
+   ]
+  }
+ },
+ "determinism": {
+  "gemini-3.5-flash-lite": {
+   "groups_with_2plus_runs": 112,
+   "identical_text_share": 0.0,
+   "identical_parsed_share": 0.2768
+  }
+ },
+ "invocations": [
+  {
+   "started_utc": "2026-11-28T13:42:13.679828+00:00",
+   "finished_utc": "2026-11-28T18:07:42.843446+00:00",
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "summary": {
+    "gemini-3.5-flash-lite": {
+     "model": "gemini-3.5-flash-lite",
+     "planned": 1120,
+     "cached": 0,
+     "called": 449,
+     "ok": 449,
+     "truncated": 0,
+     "errors": 0,
+     "attempts": 450,
+     "remaining": 671,
+     "stopped_reason": "daily budget exhausted for all key slots",
+     "notes": []
+    }
+   }
+  },
+  {
+   "started_utc": "2026-11-29T08:01:07.915356+00:00",
+   "finished_utc": "2026-11-29T09:37:34.841147+00:00",
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "summary": {
+    "gemini-3.5-flash-lite": {
+     "model": "gemini-3.5-flash-lite",
+     "planned": 1120,
+     "cached": 449,
+     "called": 465,
+     "ok": 464,
+     "truncated": 0,
+     "errors": 1,
+     "attempts": 489,
+     "remaining": 207,
+     "stopped_reason": "daily budget exhausted for all key slots",
+     "notes": []
+    }
+   }
+  },
+  {
+   "started_utc": "2026-12-01T11:44:55.618848+00:00",
+   "finished_utc": "2026-12-01T12:17:37.860954+00:00",
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "summary": {
+    "gemini-3.5-flash-lite": {
+     "model": "gemini-3.5-flash-lite",
+     "planned": 1120,
+     "cached": 913,
+     "called": 207,
+     "ok": 207,
+     "truncated": 0,
+     "errors": 0,
+     "attempts": 222,
+     "remaining": 0,
+     "stopped_reason": "",
+     "notes": []
+    }
+   }
+  }
+ ]
+}

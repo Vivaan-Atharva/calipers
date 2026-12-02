@@ -1,0 +1,101 @@
+{
+  "by_family": {
+    "F1": {
+      "generated": 14,
+      "passed_all": 14,
+      "passed_v1": 14,
+      "passed_v2": 14,
+      "passed_v3": 14,
+      "pre_validation_rejects": 0,
+      "reasons": {}
+    },
+    "F2": {
+      "generated": 15,
+      "passed_all": 14,
+      "passed_v1": 15,
+      "passed_v2": 14,
+      "passed_v3": 15,
+      "pre_validation_rejects": 0,
+      "reasons": {
+        "v2_pixels:disagree:pr": 1
+      }
+    },
+    "F3": {
+      "generated": 14,
+      "passed_all": 14,
+      "passed_v1": 14,
+      "passed_v2": 14,
+      "passed_v3": 14,
+      "pre_validation_rejects": 0,
+      "reasons": {}
+    },
+    "F4": {
+      "generated": 25,
+      "passed_all": 14,
+      "passed_v1": 15,
+      "passed_v2": 23,
+      "passed_v3": 25,
+      "pre_validation_rejects": 0,
+      "reasons": {
+        "v1_neurokit:disagree:qtc": 10,
+        "v2_pixels:disagree:qtc": 1
+      }
+    },
+    "F5": {
+      "generated": 14,
+      "passed_all": 14,
+      "passed_v1": 14,
+      "passed_v2": 14,
+      "passed_v3": 14,
+      "pre_validation_rejects": 0,
+      "reasons": {}
+    },
+    "F6": {
+      "generated": 14,
+      "passed_all": 14,
+      "passed_v1": 14,
+      "passed_v2": 14,
+      "passed_v3": 14,
+      "pre_validation_rejects": 0,
+      "reasons": {}
+    },
+    "F7": {
+      "generated": 16,
+      "passed_all": 14,
+      "passed_v1": 15,
+      "passed_v2": 15,
+      "passed_v3": 16,
+      "pre_validation_rejects": 0,
+      "reasons": {
+        "v1_neurokit:disagree:pvc": 1,
+        "v2_pixels:disagree:pvc": 1
+      }
+    },
+    "F8": {
+      "generated": 16,
+      "passed_all": 14,
+      "passed_v1": 16,
+      "passed_v2": 14,
+      "passed_v3": 16,
+      "pre_validation_rejects": 0,
+      "reasons": {
+        "v2_pixels:disagree:pr": 1,
+        "v2_pixels:disagree:qrs": 1
+      }
+    }
+  },
+  "generated": 128,
+  "passed_all": 112,
+  "passed_v1": 117,
+  "passed_v2": 122,
+  "passed_v3": 128,
+  "pre_validation_rejects": 0,
+  "reasons": {
+    "v1_neurokit:disagree:pvc": 1,
+    "v1_neurokit:disagree:qtc": 10,
+    "v2_pixels:disagree:pr": 2,
+    "v2_pixels:disagree:pvc": 1,
+    "v2_pixels:disagree:qrs": 1,
+    "v2_pixels:disagree:qtc": 1
+  }
+}

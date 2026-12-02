@@ -1,0 +1,19 @@
+{
+  "difficulties": [
+    1
+  ],
+  "families": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8"
+  ],
+  "generator_version": "0.1.0",
+  "n_per_family": 3,
+  "seed0": 101,
+  "validate": true
+}

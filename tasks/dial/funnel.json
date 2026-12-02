@@ -1,0 +1,159 @@
+{
+  "dial": {
+    "avb_margin": {
+      "accepted_seeds": 8,
+      "attempted_seeds": 8,
+      "levels": [
+        {
+          "attempted": 8,
+          "passed": 8,
+          "reasons": {},
+          "value": 90.0
+        },
+        {
+          "attempted": 8,
+          "passed": 8,
+          "reasons": {},
+          "value": 75.0
+        },
+        {
+          "attempted": 8,
+          "passed": 8,
+          "reasons": {},
+          "value": 62.0
+        },
+        {
+          "attempted": 8,
+          "passed": 8,
+          "reasons": {},
+          "value": 52.0
+        },
+        {
+          "attempted": 8,
+          "passed": 8,
+          "reasons": {},
+          "value": 44.0
+        }
+      ],
+      "probes": []
+    },
+    "noise": {
+      "accepted_seeds": 8,
+      "attempted_seeds": 10,
+      "levels": [
+        {
+          "attempted": 10,
+          "passed": 10,
+          "reasons": {},
+          "value": 0.0
+        },
+        {
+          "attempted": 10,
+          "passed": 10,
+          "reasons": {},
+          "value": 0.01
+        },
+        {
+          "attempted": 10,
+          "passed": 10,
+          "reasons": {},
+          "value": 0.02
+        },
+        {
+          "attempted": 10,
+          "passed": 10,
+          "reasons": {},
+          "value": 0.03
+        },
+        {
+          "attempted": 10,
+          "passed": 8,
+          "reasons": {
+            "v1_neurokit:nk_failed": 2
+          },
+          "value": 0.045
+        }
+      ],
+      "probes": [
+        {
+          "attempted": 8,
+          "passed": 1,
+          "reasons": {
+            "v1_neurokit:disagree:pr": 4,
+            "v1_neurokit:nk_failed": 3
+          },
+          "value": 0.06
+        },
+        {
+          "attempted": 8,
+          "passed": 0,
+          "reasons": {
+            "v1_neurokit:disagree:pr": 7,
+            "v1_neurokit:nk_failed": 1
+          },
+          "value": 0.08
+        }
+      ]
+    },
+    "p_amp": {
+      "accepted_seeds": 8,
+      "attempted_seeds": 8,
+      "levels": [
+        {
+          "attempted": 8,
+          "passed": 8,
+          "reasons": {},
+          "value": 0.25
+        },
+        {
+          "attempted": 8,
+          "passed": 8,
+          "reasons": {},
+          "value": 0.18
+        },
+        {
+          "attempted": 8,
+          "passed": 8,
+          "reasons": {},
+          "value": 0.13
+        },
+        {
+          "attempted": 8,
+          "passed": 8,
+          "reasons": {},
+          "value": 0.09
+        },
+        {
+          "attempted": 8,
+          "passed": 8,
+          "reasons": {},
+          "value": 0.065
+        }
+      ],
+      "probes": [
+        {
+          "attempted": 8,
+          "passed": 0,
+          "reasons": {
+            "v2_pixels:not_visible:P": 8
+          },
+          "value": 0.05
+        },
+        {
+          "attempted": 8,
+          "passed": 0,
+          "reasons": {
+            "v2_pixels:not_visible:P": 8
+          },
+          "value": 0.04
+        }
+      ]
+    }
+  },
+  "generated": 130,
+  "kind": "dial_sweep",
+  "passed_all": 128,
+  "reasons": {
+    "v1_neurokit:nk_failed": 2
+  }
+}

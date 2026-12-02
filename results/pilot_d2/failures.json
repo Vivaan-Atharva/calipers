@@ -1,0 +1,169 @@
+{
+  "categories": {
+    "stock_answer": "Gave the same value on most strips of this question type, whatever the strip showed (a textbook default, not a measurement)",
+    "calibration_trap": "Used the standard 25 mm/s or 10 mm/mV instead of the setting printed on the strip",
+    "raw_qt": "Gave the uncorrected QT instead of QTc",
+    "bazett_misapplied": "Applied Bazett wrongly (QT/RR or QT x sqrt(RR))",
+    "sign_flip": "Right size, wrong sign (elevation vs depression)",
+    "missed_st_shift": "Said the ST segment is on the baseline when it is shifted",
+    "box_rule_rate": "Rate from the 300 / big-boxes rule, rounded to a whole box",
+    "six_second_count": "Rate from counting beats in the strip (x10 at 6 s, x20 at 3 s)",
+    "factor_of_2": "Off by a factor of 2 (half or double)",
+    "box_size_slip": "Off by a factor of 5 (small vs big box)",
+    "counted_all_beats": "Counted every beat as a PVC",
+    "missed_pvc": "Counted too few PVCs",
+    "extra_pvc": "Counted too many PVCs",
+    "pr_misread": "Measured PR on the wrong side of 200 ms (rule applied correctly to a wrong measurement)",
+    "rule_misapplied": "Measured PR correctly but drew the wrong yes/no conclusion",
+    "label_unexplained": "Wrong yes/no with no PR measurement stated",
+    "near_miss": "Within 2x the tolerance",
+    "gross_error": "More than 2x the tolerance off, no pattern found",
+    "unparsed": "No usable ANSWER line"
+  },
+  "by_model": {
+    "gemini-3.8-flash": {
+      "wrong": 6,
+      "graded": 9,
+      "counts": {
+        "box_rule_rate": 2,
+        "gross_error": 1,
+        "near_miss": 1,
+        "label_unexplained": 1,
+        "missed_st_shift": 1
+      }
+    },
+    "groq-qwen3.8-27b": {
+      "wrong": 10,
+      "graded": 23,
+      "counts": {
+        "stock_answer": 8,
+        "missed_st_shift": 1,
+        "near_miss": 1
+      }
+    }
+  },
+  "by_family": {
+    "gemini-3.8-flash": {
+      "F1": {
+        "box_rule_rate": 2
+      },
+      "F2": {
+        "gross_error": 1,
+        "near_miss": 1
+      },
+      "F5": {
+        "label_unexplained": 1
+      },
+      "F6": {
+        "missed_st_shift": 1
+      }
+    },
+    "groq-qwen3.8-27b": {
+      "F1": {
+        "stock_answer": 3
+      },
+      "F2": {
+        "stock_answer": 3
+      },
+      "F3": {
+        "stock_answer": 2
+      },
+      "F6": {
+        "missed_st_shift": 1,
+        "near_miss": 1
+      }
+    }
+  },
+  "tracking": [
+    {
+      "model": "gemini-3.8-flash",
+      "family": "F1",
+      "runs": 3,
+      "distinct_answers": 2,
+      "modal_answer": 150.0,
+      "modal_share": 0.6666666667,
+      "rho": 0.8660254038
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "family": "F2",
+      "runs": 2,
+      "distinct_answers": 1,
+      "modal_answer": 160.0,
+      "modal_share": 1.0,
+      "rho": null
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "family": "F3",
+      "runs": 1,
+      "distinct_answers": 1,
+      "modal_answer": 80.0,
+      "modal_share": 1.0,
+      "rho": null
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "family": "F4",
+      "runs": 1,
+      "distinct_answers": 1,
+      "modal_answer": 450.0,
+      "modal_share": 1.0,
+      "rho": null
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "family": "F6",
+      "runs": 1,
+      "distinct_answers": 1,
+      "modal_answer": 0.0,
+      "modal_share": 1.0,
+      "rho": null
+    },
+    {
+      "model": "groq-qwen3.8-27b",
+      "family": "F1",
+      "runs": 3,
+      "distinct_answers": 1,
+      "modal_answer": 50.0,
+      "modal_share": 1.0,
+      "rho": null
+    },
+    {
+      "model": "groq-qwen3.8-27b",
+      "family": "F2",
+      "runs": 3,
+      "distinct_answers": 1,
+      "modal_answer": 160.0,
+      "modal_share": 1.0,
+      "rho": null
+    },
+    {
+      "model": "groq-qwen3.8-27b",
+      "family": "F3",
+      "runs": 3,
+      "distinct_answers": 1,
+      "modal_answer": 80.0,
+      "modal_share": 1.0,
+      "rho": null
+    },
+    {
+      "model": "groq-qwen3.8-27b",
+      "family": "F4",
+      "runs": 1,
+      "distinct_answers": 1,
+      "modal_answer": 424.0,
+      "modal_share": 1.0,
+      "rho": null
+    },
+    {
+      "model": "groq-qwen3.8-27b",
+      "family": "F6",
+      "runs": 2,
+      "distinct_answers": 2,
+      "modal_answer": -1.0,
+      "modal_share": 0.5,
+      "rho": 1.0
+    }
+  ]
+}

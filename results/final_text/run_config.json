@@ -1,0 +1,64 @@
+{
+ "eval_version": "0.1.0",
+ "prompt_version": "p1",
+ "tasks_jsonl": "tasks/final/tasks.jsonl",
+ "tasks_sha256": "a7958a7b8978e8f506bcc60d994280eedc91e97f7015d03f95290a91dfe47fe7",
+ "n_tasks": 112,
+ "n_runs": 1,
+ "order": "depth",
+ "text_only": true,
+ "limit": null,
+ "run_idx_note": "run_idx enters only the cache key; the prompt is identical across runs and no randomness is added. Temperature-0 providers may return identical replies (see determinism).",
+ "models": {
+  "gemini-3.5-flash-lite": {
+   "key": "g35l",
+   "provider": "gemini",
+   "model_id": "gemini-3.5-flash-lite",
+   "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+   "settings": {
+    "thinking_level": "high",
+    "max_output_tokens": 65536,
+    "media_resolution": "MEDIA_RESOLUTION_HIGH",
+    "temperature": "not sent (API default 1.0; Google recommends keeping it for Gemini 3)",
+    "api": "generateContent v1beta"
+   },
+   "key_slots": [
+    "GEMINI_API_KEY",
+    "GEMINI_API_KEY_2"
+   ],
+   "rpm": 10,
+   "rpd": 500,
+   "tpd": null,
+   "quota_tz": "America/Los_Angeles",
+   "replaces": null,
+   "docs": [
+    "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite"
+   ]
+  }
+ },
+ "determinism": {},
+ "invocations": [
+  {
+   "started_utc": "2026-12-01T12:17:38.449079+00:00",
+   "finished_utc": "2026-12-01T12:31:50.027997+00:00",
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "summary": {
+    "gemini-3.5-flash-lite": {
+     "model": "gemini-3.5-flash-lite",
+     "planned": 112,
+     "cached": 0,
+     "called": 112,
+     "ok": 112,
+     "truncated": 0,
+     "errors": 0,
+     "attempts": 122,
+     "remaining": 0,
+     "stopped_reason": "",
+     "notes": []
+    }
+   }
+  }
+ ]
+}

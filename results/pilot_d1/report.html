@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Calipers reliability report</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10);
+  --accent: #257de0; --accent-text: #1757ac; --track: #cce3fd;
+  --hard: #ec4647; --unstable: #9c9c9c; --easy: #257de0; --muted: #666666; --nodata: #e7e7e7;
+  --in-light: #ffffff; --in-dark: #0b0b0b;
+  --h0: #cce3fd; --h0-ink: #191919; --h1: #84b9f3; --h1-ink: #191919; --h2: #338ced; --h2-ink: #191919;
+  --h3: #1b64be; --h3-ink: #ffffff; --h4: #0e3d7e; --h4-ink: #ffffff;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+    --accent: #338ced; --accent-text: #84b9f3; --track: #0e3d7e;
+    --hard: #eb6263; --unstable: #666666; --easy: #338ced; --muted: #9c9c9c; --nodata: #303030;
+    --in-light: #ffffff; --in-dark: #ffffff;
+    --h0: #0e3d7e; --h0-ink: #ffffff; --h1: #1b64be; --h1-ink: #ffffff; --h2: #338ced; --h2-ink: #0b0b0b;
+    --h3: #84b9f3; --h3-ink: #0b0b0b; --h4: #cce3fd; --h4-ink: #0b0b0b;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 1060px; margin: 0 auto; padding: 32px 24px 56px; }
+a { color: var(--accent-text); }
+h1 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; font-weight: 650; letter-spacing: -0.01em; }
+h2 { font-size: 19px; line-height: 1.3; margin: 0 0 4px; font-weight: 650; }
+h3 { font-size: 15px; margin: 20px 0 6px; font-weight: 600; }
+p { margin: 0 0 10px; max-width: 76ch; }
+.sub, .lead, .note, figcaption { color: var(--ink-2); }
+.lead { margin: 0 0 16px; }
+.note { font-size: 13px; }
+.top { margin-bottom: 8px; }
+.top .kicker { font-size: 13px; color: var(--ink-2); margin-bottom: 6px; }
+.lede { font-size: 17px; max-width: 70ch; margin-top: 12px; }
+section { background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  padding: 24px 28px; margin: 18px 0; }
+figure { margin: 8px 0 0; }
+figcaption { font-size: 13px; margin-top: 4px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 8px 0 4px; }
+.tile { border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; }
+.tile .l { font-size: 13px; color: var(--ink-2); line-height: 1.3; }
+.tile .v { font-size: 26px; font-weight: 600; line-height: 1.25; margin-top: 4px; }
+.tile .s { font-size: 12px; color: var(--ink-2); line-height: 1.35; margin-top: 2px; }
+.hero { display: flex; gap: 24px; align-items: baseline; flex-wrap: wrap; margin: 6px 0 14px; }
+.hero .v { font-size: 64px; font-weight: 600; line-height: 1; }
+.hero .t { font-size: 18px; max-width: 46ch; line-height: 1.4; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { font-weight: 600; color: var(--ink-2); font-size: 12px; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.m { white-space: nowrap; }
+tr.total td { font-weight: 600; }
+.scroll { overflow-x: auto; }
+table.heat { border-collapse: separate; border-spacing: 2px; }
+table.heat th { text-align: center; border: 0; vertical-align: bottom; }
+table.heat th.rowh { text-align: left; }
+table.heat td { border: 0; }
+table.heat td.c { text-align: center; padding: 6px 4px; border-radius: 4px; min-width: 70px;
+  font-variant-numeric: tabular-nums; }
+table.heat td.c .v { font-size: 14px; font-weight: 600; display: block; line-height: 1.2; }
+table.heat td.c .ci { font-size: 11px; display: block; opacity: 0.85; }
+table.heat td.all { outline: 1px solid var(--axis); outline-offset: 1px; }
+.h0 { background: var(--h0); color: var(--h0-ink); } .h1 { background: var(--h1); color: var(--h1-ink); }
+.h2 { background: var(--h2); color: var(--h2-ink); } .h3 { background: var(--h3); color: var(--h3-ink); }
+.h4 { background: var(--h4); color: var(--h4-ink); } .h-na { background: transparent; color: var(--ink-2); }
+.scale { display: flex; gap: 2px; align-items: center; font-size: 12px; color: var(--ink-2); margin-top: 8px; flex-wrap: wrap; }
+.scale span.b { display: inline-block; width: 56px; height: 10px; border-radius: 2px; }
+.scale .cap { margin: 0 8px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; padding: 0; margin: 6px 0 4px;
+  font-size: 13px; color: var(--ink-2); }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
+.sw.dot { border-radius: 50%; }
+.sw.mk-hard { background: var(--hard); } .sw.mk-unstable { background: var(--unstable); }
+.sw.mk-easy, .sw.mk-accent { background: var(--easy); } .sw.mk-muted { background: var(--muted); }
+.sw.mk-nodata { background: var(--nodata); }
+.sw.s1 { background: var(--s1); } .sw.s2 { background: var(--s2); } .sw.s3 { background: var(--s3); }
+.sw.s4 { background: var(--s4); } .sw.s5 { background: var(--s5); }
+svg .ln { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+svg .band { stroke: none; opacity: 0.14; }
+svg .pt { stroke: var(--surface); stroke-width: 2; }
+svg .wh { stroke-width: 1.5; }
+svg .s1 { stroke: var(--s1); } svg .s2 { stroke: var(--s2); } svg .s3 { stroke: var(--s3); }
+svg .s4 { stroke: var(--s4); } svg .s5 { stroke: var(--s5); }
+svg .f1 { fill: var(--s1); } svg .f2 { fill: var(--s2); } svg .f3 { fill: var(--s3); }
+svg .f4 { fill: var(--s4); } svg .f5 { fill: var(--s5); }
+svg .pt.f1, svg .pt.f2, svg .pt.f3, svg .pt.f4, svg .pt.f5 { stroke: var(--surface); }
+svg .thr { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 3 3; }
+.dialgrid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+.ex { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--ink-2); }
+.tag { white-space: nowrap; }
+details { margin-top: 12px; }
+summary { cursor: pointer; color: var(--ink-2); font-size: 13px; }
+details[open] summary { margin-bottom: 6px; }
+svg.chart { display: block; height: auto; overflow: visible; }
+svg text { font-family: inherit; }
+svg .lbl { fill: var(--ink); font-size: 12px; }
+svg .val { fill: var(--ink); font-size: 12px; font-variant-numeric: tabular-nums; }
+svg .tick { fill: var(--ink-2); font-size: 11px; font-variant-numeric: tabular-nums; }
+svg .inmark { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+svg .in-light { fill: var(--in-light); } svg .in-dark { fill: var(--in-dark); }
+svg .grid { stroke: var(--grid); stroke-width: 1; }
+svg .axis { stroke: var(--axis); stroke-width: 1; }
+svg .link { stroke: var(--axis); stroke-width: 2; stroke-linecap: round; }
+svg .track { fill: var(--track); }
+svg .mk-accent { fill: var(--accent); } svg .mk-hard { fill: var(--hard); }
+svg .mk-unstable { fill: var(--unstable); } svg .mk-easy { fill: var(--easy); }
+svg .mk-muted { fill: var(--muted); }
+svg .dot { stroke: var(--surface); stroke-width: 2; }
+svg .hit { fill: transparent; }
+svg .hov:hover .mk { opacity: 0.8; }
+dl.defs { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; font-size: 13px; margin: 8px 0 0; }
+dl.defs dt { font-weight: 600; } dl.defs dd { margin: 0; color: var(--ink-2); }
+.gallery { display: grid; gap: 18px; }
+.card { border: 1px solid var(--border); border-radius: 6px; padding: 16px; break-inside: avoid; }
+.card .why { font-size: 13px; color: var(--ink-2); margin-bottom: 8px; }
+.card img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 4px; }
+.card .missing { padding: 24px; text-align: center; border: 1px dashed var(--axis); border-radius: 4px;
+  color: var(--ink-2); font-size: 13px; }
+.card .q { font-size: 15px; margin: 10px 0 4px; }
+.card .meta { font-size: 13px; color: var(--ink-2); margin-bottom: 8px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+footer { color: var(--ink-2); font-size: 13px; margin-top: 24px; }
+@media (max-width: 640px) { main { padding: 20px 12px; } section { padding: 18px 16px; } .hero .v { font-size: 52px; } }
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  main { max-width: none; padding: 0; }
+  section { border: 0; padding: 0 0 10px; margin: 0 0 14px; break-inside: avoid-page; }
+  .card, figure, table { break-inside: avoid; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <div class="kicker">Innodata AI Hackathon 2026 · Track 2: Visual Problem &amp; Model Evaluation</div>
+  <h1>Calipers reliability report</h1>
+  <p class="sub">Synthetic ECG rhythm strips with answers computed by code, checked three ways, and asked to
+  free vision-language models 1 times per task.</p>
+  <p class="lede"><strong>Pilot run:</strong> each (task, model) was answered 1 time.
+  This report shows accuracy and failure types. Certifying items as HARD, EASY or UNSTABLE needs at least
+  5 runs per item (Calipers uses 10), so the certificate and flip audit are omitted here.
+  Overall accuracy: gemini-3.5-flash-lite <strong>38%</strong>; groq-qwen3.8-27b <strong>30%</strong>; nemotron-3.5-super-vl <strong>29%</strong>.</p>
+</header>
+
+<section id="headline">
+  <h2>Headline numbers</h2>
+  <div class="kpis">
+    <div class="tile"><div class="l">Tasks generated</div><div class="v">24</div><div class="s">seeded strips with code-computed answers</div></div>
+    <div class="tile"><div class="l">Passed all three checks</div><div class="v">24</div><div class="s">100% of generated</div></div>
+    <div class="tile"><div class="l">Tasks evaluated</div><div class="v">24</div><div class="s">8 question families</div></div>
+    <div class="tile"><div class="l">Models</div><div class="v">3</div><div class="s">free vision-language models</div></div>
+    <div class="tile"><div class="l">Model runs</div><div class="v">72</div><div class="s">4 transport errors excluded</div></div>
+    <div class="tile"><div class="l">Runs per item</div><div class="v">n = 1</div><div class="s">per (task, model), most common</div></div>
+  </div>
+  <details>
+    <summary>Calls per model</summary>
+    <div class="scroll"><table>
+      <thead><tr><th>Model</th><th class="n">Calls</th><th class="n">ok</th><th class="n">truncated</th>
+        <th class="n">unparsed</th><th class="n">error</th></tr></thead>
+      <tbody>
+        <tr><td class="m">gemini-3.5-flash-lite</td><td class="n">24</td><td class="n">24</td>
+          <td class="n">0</td><td class="n">0</td><td class="n">0</td>
+</tr>
+        <tr><td class="m">groq-qwen3.8-27b</td><td class="n">24</td><td class="n">14</td>
+          <td class="n">6</td><td class="n">0</td><td class="n">4</td>
+</tr>
+        <tr><td class="m">nemotron-3.5-super-vl</td><td class="n">24</td><td class="n">23</td>
+          <td class="n">1</td><td class="n">0</td><td class="n">0</td>
+</tr>
+      </tbody>
+    </table></div>
+    <p class="note">Truncated and unparsed replies count as wrong. Error rows (the API never returned an answer)
+    are left out of n.</p>
+  </details>
+</section>
+
+<section id="funnel">
+  <h2>Verification funnel</h2>
+  <p class="lead">A task ships only if all three checks pass: NeuroKit2 re-delineation of the signal (V1), the
+  trace read back from the image pixels (V2) and OCR of the printed speed and gain (V3).
+  0 generated tasks were rejected.</p>
+  <figure><svg class="chart" viewBox="0 0 760 162" width="100%" style="max-width:760px" role="img" aria-labelledby="t6552233a"><title id="t6552233a">Verification funnel: tasks passing each check</title><g class="hov"><title>Generated: 24 of 24 generated (100.0%)</title><rect class="hit" x="0" y="6" width="760" height="30"/><text class="lbl" x="0" y="25.0">Generated</text><path class="mk mk-accent" d="M181.0,12.0h496.3a4.0,4.0 0 0 1 4.0,4.0v10.0a4.0,4.0 0 0 1 -4.0,4.0h-496.3z"/><text class="val" x="687.4" y="25.0">24 · 100%</text></g><g class="hov"><title>V1 NeuroKit2 agrees: 24 of 24 generated (100.0%)</title><rect class="hit" x="0" y="36" width="760" height="30"/><text class="lbl" x="0" y="55.0">V1 NeuroKit2 agrees</text><path class="mk mk-accent" d="M181.0,42.0h496.3a4.0,4.0 0 0 1 4.0,4.0v10.0a4.0,4.0 0 0 1 -4.0,4.0h-496.3z"/><text class="val" x="687.4" y="55.0">24 · 100%</text></g><g class="hov"><title>V2 pixel trace agrees: 24 of 24 generated (100.0%)</title><rect class="hit" x="0" y="66" width="760" height="30"/><text class="lbl" x="0" y="85.0">V2 pixel trace agrees</text><path class="mk mk-accent" d="M181.0,72.0h496.3a4.0,4.0 0 0 1 4.0,4.0v10.0a4.0,4.0 0 0 1 -4.0,4.0h-496.3z"/><text class="val" x="687.4" y="85.0">24 · 100%</text></g><g class="hov"><title>V3 OCR reads calibration: 24 of 24 generated (100.0%)</title><rect class="hit" x="0" y="96" width="760" height="30"/><text class="lbl" x="0" y="115.0">V3 OCR reads calibration</text><path class="mk mk-accent" d="M181.0,102.0h496.3a4.0,4.0 0 0 1 4.0,4.0v10.0a4.0,4.0 0 0 1 -4.0,4.0h-496.3z"/><text class="val" x="687.4" y="115.0">24 · 100%</text></g><g class="hov"><title>Passed all three: 24 of 24 generated (100.0%)</title><rect class="hit" x="0" y="126" width="760" height="30"/><text class="lbl" x="0" y="145.0">Passed all three</text><path class="mk mk-accent" d="M181.0,132.0h496.3a4.0,4.0 0 0 1 4.0,4.0v10.0a4.0,4.0 0 0 1 -4.0,4.0h-496.3z"/><text class="val" x="687.4" y="145.0">24 · 100%</text></g><line class="axis" x1="181.04" x2="181.04" y1="2" y2="156"/></svg></figure>
+  <details>
+    <summary>Funnel by question family</summary>
+    <div class="scroll"><table>
+      <thead><tr><th>Family</th><th class="n">Generated</th><th class="n">V1</th><th class="n">V2</th>
+        <th class="n">V3</th><th class="n">All three</th><th class="n">Pass rate</th></tr></thead>
+      <tbody>
+        <tr><td>F1 Rate</td><td class="n">3</td><td class="n">3</td>
+          <td class="n">3</td><td class="n">3</td><td class="n">3</td>
+          <td class="n">100%</td></tr>
+        <tr><td>F2 PR interval</td><td class="n">3</td><td class="n">3</td>
+          <td class="n">3</td><td class="n">3</td><td class="n">3</td>
+          <td class="n">100%</td></tr>
+        <tr><td>F3 QRS duration</td><td class="n">3</td><td class="n">3</td>
+          <td class="n">3</td><td class="n">3</td><td class="n">3</td>
+          <td class="n">100%</td></tr>
+        <tr><td>F4 QTc (Bazett)</td><td class="n">3</td><td class="n">3</td>
+          <td class="n">3</td><td class="n">3</td><td class="n">3</td>
+          <td class="n">100%</td></tr>
+        <tr><td>F5 AV-block rule</td><td class="n">3</td><td class="n">3</td>
+          <td class="n">3</td><td class="n">3</td><td class="n">3</td>
+          <td class="n">100%</td></tr>
+        <tr><td>F6 ST deviation</td><td class="n">3</td><td class="n">3</td>
+          <td class="n">3</td><td class="n">3</td><td class="n">3</td>
+          <td class="n">100%</td></tr>
+        <tr><td>F7 PVC count</td><td class="n">3</td><td class="n">3</td>
+          <td class="n">3</td><td class="n">3</td><td class="n">3</td>
+          <td class="n">100%</td></tr>
+        <tr><td>F8 Calibration trap</td><td class="n">3</td><td class="n">3</td>
+          <td class="n">3</td><td class="n">3</td><td class="n">3</td>
+          <td class="n">100%</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+</section>
+
+<section id="accuracy">
+  <h2>Accuracy by model and question family</h2>
+  <p class="lead">Mean accuracy over tasks (each task weighs the same), with a 95% Wilson interval that counts
+  each task once, not each run, because runs of the same task are not independent.</p>
+  <div class="scroll">
+  <table class="heat">
+    <thead><tr><th class="rowh">Model</th>
+<th>F1<br><span class="note">Rate</span></th><th>F2<br><span class="note">PR interval</span></th><th>F3<br><span class="note">QRS duration</span></th><th>F4<br><span class="note">QTc (Bazett)</span></th><th>F5<br><span class="note">AV-block rule</span></th><th>F6<br><span class="note">ST deviation</span></th><th>F7<br><span class="note">PVC count</span></th><th>F8<br><span class="note">Calibration trap</span></th>      <th>All<br><span class="note">families</span></th></tr></thead>
+    <tbody>
+      <tr><th class="rowh m" scope="row">gemini-3.5-flash-lite</th>
+        <td class="c h1" title="gemini-3.5-flash-lite · F1 Rate: 33% (95% CI 6–79%), 3 tasks, 3 runs; 0 HARD, 3 UNSTABLE, 0 EASY"><span class="v">33%</span><span class="ci">6–79%</span></td>
+        <td class="c h1" title="gemini-3.5-flash-lite · F2 PR interval: 33% (95% CI 6–79%), 3 tasks, 3 runs; 0 HARD, 3 UNSTABLE, 0 EASY"><span class="v">33%</span><span class="ci">6–79%</span></td>
+        <td class="c h1" title="gemini-3.5-flash-lite · F3 QRS duration: 33% (95% CI 6–79%), 3 tasks, 3 runs; 0 HARD, 3 UNSTABLE, 0 EASY"><span class="v">33%</span><span class="ci">6–79%</span></td>
+        <td class="c h0" title="gemini-3.5-flash-lite · F4 QTc (Bazett): 0% (95% CI 0–56%), 3 tasks, 3 runs; 0 HARD, 3 UNSTABLE, 0 EASY"><span class="v">0%</span><span class="ci">0–56%</span></td>
+        <td class="c h3" title="gemini-3.5-flash-lite · F5 AV-block rule: 67% (95% CI 21–94%), 3 tasks, 3 runs; 0 HARD, 3 UNSTABLE, 0 EASY"><span class="v">67%</span><span class="ci">21–94%</span></td>
+        <td class="c h1" title="gemini-3.5-flash-lite · F6 ST deviation: 33% (95% CI 6–79%), 3 tasks, 3 runs; 0 HARD, 3 UNSTABLE, 0 EASY"><span class="v">33%</span><span class="ci">6–79%</span></td>
+        <td class="c h4" title="gemini-3.5-flash-lite · F7 PVC count: 100% (95% CI 44–100%), 3 tasks, 3 runs; 0 HARD, 3 UNSTABLE, 0 EASY"><span class="v">100%</span><span class="ci">44–100%</span></td>
+        <td class="c h0" title="gemini-3.5-flash-lite · F8 Calibration trap: 0% (95% CI 0–56%), 3 tasks, 3 runs; 0 HARD, 3 UNSTABLE, 0 EASY"><span class="v">0%</span><span class="ci">0–56%</span></td>
+        <td class="c h1 all" title="gemini-3.5-flash-lite · all families: 38% (95% CI 21–57%), 24 tasks, 24 runs; 0 HARD, 24 UNSTABLE, 0 EASY"><span class="v">38%</span><span class="ci">21–57%</span></td>
+      </tr>
+      <tr><th class="rowh m" scope="row">groq-qwen3.8-27b</th>
+        <td class="c h1" title="groq-qwen3.8-27b · F1 Rate: 33% (95% CI 6–79%), 3 tasks, 3 runs; 0 HARD, 3 UNSTABLE, 0 EASY"><span class="v">33%</span><span class="ci">6–79%</span></td>
+        <td class="c h1" title="groq-qwen3.8-27b · F2 PR interval: 33% (95% CI 6–79%), 3 tasks, 3 runs; 0 HARD, 3 UNSTABLE, 0 EASY"><span class="v">33%</span><span class="ci">6–79%</span></td>
+        <td class="c h2" title="groq-qwen3.8-27b · F3 QRS duration: 50% (95% CI 9–91%), 2 tasks, 2 runs; 0 HARD, 2 UNSTABLE, 0 EASY"><span class="v">50%</span><span class="ci">9–91%</span></td>
+        <td class="c h0" title="groq-qwen3.8-27b · F4 QTc (Bazett): 0% (95% CI 0–56%), 3 tasks, 3 runs; 0 HARD, 3 UNSTABLE, 0 EASY"><span class="v">0%</span><span class="ci">0–56%</span></td>
+        <td class="c h4" title="groq-qwen3.8-27b · F5 AV-block rule: 100% (95% CI 34–100%), 2 tasks, 2 runs; 0 HARD, 2 UNSTABLE, 0 EASY"><span class="v">100%</span><span class="ci">34–100%</span></td>
+        <td class="c h0" title="groq-qwen3.8-27b · F6 ST deviation: 0% (95% CI 0–56%), 3 tasks, 3 runs; 0 HARD, 3 UNSTABLE, 0 EASY"><span class="v">0%</span><span class="ci">0–56%</span></td>
+        <td class="c h2" title="groq-qwen3.8-27b · F7 PVC count: 50% (95% CI 9–91%), 2 tasks, 2 runs; 0 HARD, 2 UNSTABLE, 0 EASY"><span class="v">50%</span><span class="ci">9–91%</span></td>
+        <td class="c h0" title="groq-qwen3.8-27b · F8 Calibration trap: 0% (95% CI 0–66%), 2 tasks, 2 runs; 0 HARD, 2 UNSTABLE, 0 EASY"><span class="v">0%</span><span class="ci">0–66%</span></td>
+        <td class="c h1 all" title="groq-qwen3.8-27b · all families: 30% (95% CI 15–52%), 20 tasks, 20 runs; 0 HARD, 20 UNSTABLE, 0 EASY"><span class="v">30%</span><span class="ci">15–52%</span></td>
+      </tr>
+      <tr><th class="rowh m" scope="row">nemotron-3.5-super-vl</th>
+        <td class="c h0" title="nemotron-3.5-super-vl · F1 Rate: 0% (95% CI 0–56%), 3 tasks, 3 runs; 0 HARD, 3 UNSTABLE, 0 EASY"><span class="v">0%</span><span class="ci">0–56%</span></td>
+        <td class="c h0" title="nemotron-3.5-super-vl · F2 PR interval: 0% (95% CI 0–56%), 3 tasks, 3 runs; 0 HARD, 3 UNSTABLE, 0 EASY"><span class="v">0%</span><span class="ci">0–56%</span></td>
+        <td class="c h1" title="nemotron-3.5-super-vl · F3 QRS duration: 33% (95% CI 6–79%), 3 tasks, 3 runs; 0 HARD, 3 UNSTABLE, 0 EASY"><span class="v">33%</span><span class="ci">6–79%</span></td>
+        <td class="c h1" title="nemotron-3.5-super-vl · F4 QTc (Bazett): 33% (95% CI 6–79%), 3 tasks, 3 runs; 0 HARD, 3 UNSTABLE, 0 EASY"><span class="v">33%</span><span class="ci">6–79%</span></td>
+        <td class="c h3" title="nemotron-3.5-super-vl · F5 AV-block rule: 67% (95% CI 21–94%), 3 tasks, 3 runs; 0 HARD, 3 UNSTABLE, 0 EASY"><span class="v">67%</span><span class="ci">21–94%</span></td>
+        <td class="c h0" title="nemotron-3.5-super-vl · F6 ST deviation: 0% (95% CI 0–56%), 3 tasks, 3 runs; 0 HARD, 3 UNSTABLE, 0 EASY"><span class="v">0%</span><span class="ci">0–56%</span></td>
+        <td class="c h3" title="nemotron-3.5-super-vl · F7 PVC count: 67% (95% CI 21–94%), 3 tasks, 3 runs; 0 HARD, 3 UNSTABLE, 0 EASY"><span class="v">67%</span><span class="ci">21–94%</span></td>
+        <td class="c h1" title="nemotron-3.5-super-vl · F8 Calibration trap: 33% (95% CI 6–79%), 3 tasks, 3 runs; 0 HARD, 3 UNSTABLE, 0 EASY"><span class="v">33%</span><span class="ci">6–79%</span></td>
+        <td class="c h1 all" title="nemotron-3.5-super-vl · all families: 29% (95% CI 15–49%), 24 tasks, 24 runs; 0 HARD, 24 UNSTABLE, 0 EASY"><span class="v">29%</span><span class="ci">15–49%</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="scale" aria-label="Colour scale">
+    <span class="cap">Accuracy</span>
+<span class="b h0" title="0–20%"></span><span class="b h1" title="20–40%"></span><span class="b h2" title="40–60%"></span><span class="b h3" title="60–80%"></span><span class="b h4" title="80–100%"></span>    <span class="cap">0% → 100%, in 20-point steps</span>
+  </div>
+</section>
+
+
+<section id="calibration-trap">
+  <h2>Calibration trap (F8)</h2>
+  <p class="lead">F8 strips are printed at 50 mm/s or at 5 or 20 mm/mV, and the change appears only on the strip,
+  never in the question. A model that assumes the standard 25 mm/s and 10 mm/mV gives the naive answer.
+  3 F8 tasks.</p>
+<figure><svg class="chart" viewBox="0 0 760 92" width="100%" style="max-width:760px" role="img" aria-labelledby="t07543513"><title id="t07543513">Share of F8 runs that equal the naive answer</title><g class="hov"><title>gemini-3.5-flash-lite: 0 of 3 F8 runs gave the naive answer; 0 correct; 3 other wrong</title><rect class="hit" x="0" y="4" width="760" height="28"/><text class="lbl" x="0" y="22.0">gemini-3.5-flash-lite</text><rect class="track" x="160.16" y="13.0" width="528.2" height="10" rx="5.0"/><text class="val" x="696.3" y="22.0">0% naive</text></g><g class="hov"><title>groq-qwen3.8-27b: 0 of 2 F8 runs gave the naive answer; 0 correct; 2 other wrong</title><rect class="hit" x="0" y="32" width="760" height="28"/><text class="lbl" x="0" y="50.0">groq-qwen3.8-27b</text><rect class="track" x="160.16" y="41.0" width="528.2" height="10" rx="5.0"/><text class="val" x="696.3" y="50.0">0% naive</text></g><g class="hov"><title>nemotron-3.5-super-vl: 0 of 3 F8 runs gave the naive answer; 1 correct; 2 other wrong</title><rect class="hit" x="0" y="60" width="760" height="28"/><text class="lbl" x="0" y="78.0">nemotron-3.5-super-vl</text><rect class="track" x="160.16" y="69.0" width="528.2" height="10" rx="5.0"/><text class="val" x="696.3" y="78.0">0% naive</text></g></svg></figure>  <details>
+    <summary>Table view</summary>
+    <div class="scroll"><table>
+      <thead><tr><th>Model</th><th class="n">F8 runs</th><th class="n">Correct</th><th class="n">Naive answer</th>
+        <th class="n">Other wrong</th></tr></thead>
+      <tbody>
+        <tr><td class="m">gemini-3.5-flash-lite</td><td class="n">3</td><td class="n">0%</td>
+          <td class="n">0%</td><td class="n">100%</td></tr>
+        <tr><td class="m">groq-qwen3.8-27b</td><td class="n">2</td><td class="n">0%</td>
+          <td class="n">0%</td><td class="n">100%</td></tr>
+        <tr><td class="m">nemotron-3.5-super-vl</td><td class="n">3</td><td class="n">33%</td>
+          <td class="n">0%</td><td class="n">67%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">A run gives the naive answer if it is wrong and within the question's tolerance of
+    naive_answer. Shares are over counted runs.</p>
+  </details>
+</section>
+
+<section id="text-only">
+  <h2>Does the image matter?</h2>
+  <p class="note">No text-only baseline was supplied, so this comparison is not shown.</p>
+</section>
+
+<section id="humans">
+  <h2>Human baseline</h2>
+  <p class="note">No human baseline was supplied, so this comparison is not shown.</p>
+</section>
+
+<section id="failures">
+  <h2>Why models fail</h2>
+  <p class="lead">Every wrong run is tested against specific mistakes, in a fixed order: the answer that mistake
+  would produce is recomputed and compared with the model's answer within the question's tolerance. The first
+  match wins. A match is evidence, not proof.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>What the model did</th><th class="n">gemini-3.5-flash-lite</th><th class="n">groq-qwen3.8-27b</th><th class="n">nemotron-3.5-super-vl</th></tr></thead>
+    <tbody>
+      <tr><td><strong>gross error</strong><br><span class="note">More than 2x the tolerance off, no pattern found</span><br>
+        <span class="ex">e.g. F1-d1-0000101 · answer 43.4 · model said 68</span></td>
+<td class="n">9<br><span class="note">60%</span></td><td class="n">3<br><span class="note">38%</span></td><td class="n">2<br><span class="note">12%</span></td></tr>
+      <tr><td><strong>near miss</strong><br><span class="note">Within 2x the tolerance</span><br>
+        <span class="ex">e.g. F2-d1-1000102 · answer 180.9 · model said 160</span></td>
+<td class="n">2<br><span class="note">13%</span></td><td class="n">2<br><span class="note">25%</span></td><td class="n">4<br><span class="note">25%</span></td></tr>
+      <tr><td><strong>box rule rate</strong><br><span class="note">Rate from the 300 / big-boxes rule, rounded to a whole box</span><br>
+        <span class="ex">e.g. F1-d1-0000102 · answer 92.0 · model said 75</span></td>
+<td class="n">1<br><span class="note">7%</span></td><td class="n">1<br><span class="note">12%</span></td><td class="n">2<br><span class="note">12%</span></td></tr>
+      <tr><td><strong>factor of 2</strong><br><span class="note">Off by a factor of 2 (half or double)</span><br>
+        <span class="ex">e.g. F3-d1-2000103 · answer 120.7 · model said 80</span></td>
+<td class="n">1<br><span class="note">7%</span></td><td class="n">1<br><span class="note">12%</span></td><td class="n">2<br><span class="note">12%</span></td></tr>
+      <tr><td><strong>missed st shift</strong><br><span class="note">Said the ST segment is on the baseline when it is shifted</span><br>
+        <span class="ex">e.g. F6-d1-5000101 · answer 2.0 · model said 0</span></td>
+<td class="n">–</td><td class="n">–</td><td class="n">3<br><span class="note">19%</span></td></tr>
+      <tr><td><strong>extra pvc</strong><br><span class="note">Counted too many PVCs</span><br>
+        <span class="ex">e.g. F7-d1-6000102 · answer 3 · model said 4</span></td>
+<td class="n">–</td><td class="n">1<br><span class="note">12%</span></td><td class="n">1<br><span class="note">6%</span></td></tr>
+      <tr><td><strong>sign flip</strong><br><span class="note">Right size, wrong sign (elevation vs depression)</span><br>
+        <span class="ex">e.g. F6-d1-5000103 · answer -1.0 · model said 1</span></td>
+<td class="n">1<br><span class="note">7%</span></td><td class="n">–</td><td class="n">–</td></tr>
+      <tr><td><strong>box size slip</strong><br><span class="note">Off by a factor of 5 (small vs big box)</span><br>
+        <span class="ex">e.g. F8-d1-7000101 · answer 210.3 · model said 60</span></td>
+<td class="n">–</td><td class="n">–</td><td class="n">1<br><span class="note">6%</span></td></tr>
+      <tr><td><strong>pr misread</strong><br><span class="note">Measured PR on the wrong side of 200 ms (rule applied correctly to a wrong measurement)</span><br>
+        <span class="ex">e.g. F5-d1-4000101 · answer yes · model said no</span></td>
+<td class="n">–</td><td class="n">–</td><td class="n">1<br><span class="note">6%</span></td></tr>
+      <tr><td><strong>label unexplained</strong><br><span class="note">Wrong yes/no with no PR measurement stated</span><br>
+        <span class="ex">e.g. F5-d1-4000102 · answer no · model said yes</span></td>
+<td class="n">1<br><span class="note">7%</span></td><td class="n">–</td><td class="n">–</td></tr>
+      <tr><td><strong>wrong runs</strong></td><td class="n">15</td><td class="n">8</td><td class="n">16</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Shares are of each model's wrong runs (unparsed included). Full per-run list:
+  <span class="mono">failures.csv</span> from <span class="mono">calipers certify</span>.</p>
+</section>
+
+
+<section id="gallery">
+  <h2>Examples</h2>
+  <p class="lead">Tasks picked from the certificate: the ones most often certified HARD, the most unstable, and
+  a calibration trap. Modal answer = the most common answer over the counted runs.</p>
+  <div class="gallery">
+    <article class="card">
+      <div class="why">F8 Calibration trap · <span class="mono">F8-d1-7000101</span> · Calibration trap: 0% mean accuracy</div>
+<img src="../../tasks/pilot_d1/images/F8-d1-7000101.png" alt="ECG strip for task F8-d1-7000101">
+      <p class="q">What is the PR interval, measured from the onset of the P wave to the onset of the QRS complex, in milliseconds (ms)?</p>
+      <div class="meta">Correct answer: <strong>210.3 ms (± 20 ms)</strong> · naive 25 mm/s / 10 mm/mV
+        answer: 420.6 ms · strip printed at 50 mm/s, 10 mm/mV</div>
+      <div class="scroll"><table>
+        <thead><tr><th>Model</th><th>Modal answer</th><th class="n">Agreement</th><th class="n">Correct</th>
+          <th>Label</th><th class="n">3-run flip</th></tr></thead>
+        <tbody>
+          <tr><td class="m">gemini-3.5-flash-lite</td><td>140 ms</td>
+            <td class="n">100%</td><td class="n">0/1</td>
+            <td><span class="tag"><span class="sw mk-unstable"></span>UNSTABLE</span></td>
+            <td class="n">–</td></tr>
+          <tr><td class="m">groq-qwen3.8-27b</td><td>80 ms</td>
+            <td class="n">100%</td><td class="n">0/1</td>
+            <td><span class="tag"><span class="sw mk-unstable"></span>UNSTABLE</span></td>
+            <td class="n">–</td></tr>
+          <tr><td class="m">nemotron-3.5-super-vl</td><td>60 ms</td>
+            <td class="n">100%</td><td class="n">0/1</td>
+            <td><span class="tag"><span class="sw mk-unstable"></span>UNSTABLE</span></td>
+            <td class="n">–</td></tr>
+        </tbody>
+      </table></div>
+    </article>
+  </div>
+</section>
+
+<section id="definitions">
+  <h2>Definitions</h2>
+  <dl class="defs">
+    <dt>Item</dt><dd>One (task, model) pair, answered n times with the same prompt and settings.</dd>
+    <dt>Run status</dt><dd>ok runs are scored. Truncated and unparsed runs count as wrong. Error runs (no reply)
+      are left out of n and reported separately.</dd>
+    <dt>Wilson interval</dt><dd>95% score interval for k correct of n, z = 1.959964.</dd>
+    <dt>Label</dt><dd>HARD if the upper bound is below 0.5, EASY if the lower bound is above 0.5, otherwise
+      UNSTABLE. At n = 10 this means HARD for k ≤ 1 and EASY for k ≥ 9.</dd>
+    <dt>3-run flip</dt><dd>X ~ Hypergeometric(n, k, 3 draws). If k/n &gt; 0.5, P(flip) = P(X ≤ 1); if
+      k/n &lt; 0.5, P(flip) = P(X ≥ 2); ties are excluded.</dd>
+    <dt>Accuracy CI</dt><dd>Mean of per-task accuracy; Wilson interval with n = number of tasks.</dd>
+  </dl>
+</section>
+
+<footer>
+  <p>Reproducibility:
+tasks manifest.sha256 sha256 <span class="mono" title="b0b2ebd106ef528c22038562616b018731eb68254d90c8fc0af4713fa12d2456">b0b2ebd106ef528c…</span> · responses.csv sha256 <span class="mono" title="00aae41851b716d4623209859800b30b0f774d05778f9a9b5cc37e14132ca1e2">00aae41851b716d4…</span> · generator 0.1.0.</p>
+  <p>Calipers is an evaluation tool. Nothing in this report is a clinical claim.</p>
+</footer>
+</main>
+<script>
+window.addEventListener("beforeprint", function () {
+  document.querySelectorAll("details").forEach(function (d) { d.open = true; });
+});
+</script>
+</body>
+</html>

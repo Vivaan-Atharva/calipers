@@ -1,0 +1,12 @@
+{
+  "axes": [
+    "noise",
+    "p_amp",
+    "avb_margin"
+  ],
+  "generator_version": "0.1.0",
+  "kind": "dial_sweep",
+  "n_per_level": 8,
+  "seed0": 1,
+  "validate": true
+}

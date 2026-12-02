@@ -1,0 +1,155 @@
+{
+  "categories": {
+    "stock_answer": "Gave the same value on most strips of this question type, whatever the strip showed (a textbook default, not a measurement)",
+    "calibration_trap": "Used the standard 25 mm/s or 10 mm/mV instead of the setting printed on the strip",
+    "raw_qt": "Gave the uncorrected QT instead of QTc",
+    "bazett_misapplied": "Applied Bazett wrongly (QT/RR or QT x sqrt(RR))",
+    "sign_flip": "Right size, wrong sign (elevation vs depression)",
+    "missed_st_shift": "Said the ST segment is on the baseline when it is shifted",
+    "box_rule_rate": "Rate from the 300 / big-boxes rule, rounded to a whole box",
+    "six_second_count": "Rate from counting beats in the strip (x10 at 6 s, x20 at 3 s)",
+    "factor_of_2": "Off by a factor of 2 (half or double)",
+    "box_size_slip": "Off by a factor of 5 (small vs big box)",
+    "counted_all_beats": "Counted every beat as a PVC",
+    "missed_pvc": "Counted too few PVCs",
+    "extra_pvc": "Counted too many PVCs",
+    "pr_misread": "Measured PR on the wrong side of 200 ms (rule applied correctly to a wrong measurement)",
+    "rule_misapplied": "Measured PR correctly but drew the wrong yes/no conclusion",
+    "label_unexplained": "Wrong yes/no with no PR measurement stated",
+    "near_miss": "Within 2x the tolerance",
+    "gross_error": "More than 2x the tolerance off, no pattern found",
+    "unparsed": "No usable ANSWER line"
+  },
+  "by_model": {
+    "gemini-3.5-flash-lite": {
+      "wrong": 677,
+      "graded": 1120,
+      "counts": {
+        "stock_answer": 198,
+        "gross_error": 149,
+        "near_miss": 108,
+        "sign_flip": 49,
+        "box_rule_rate": 39,
+        "bazett_misapplied": 31,
+        "pr_misread": 23,
+        "label_unexplained": 20,
+        "raw_qt": 15,
+        "rule_misapplied": 14,
+        "missed_st_shift": 11,
+        "factor_of_2": 9,
+        "extra_pvc": 5,
+        "calibration_trap": 4,
+        "unparsed": 1,
+        "six_second_count": 1
+      }
+    }
+  },
+  "by_family": {
+    "gemini-3.5-flash-lite": {
+      "F1": {
+        "box_rule_rate": 32,
+        "gross_error": 30,
+        "near_miss": 28,
+        "factor_of_2": 1
+      },
+      "F2": {
+        "stock_answer": 117,
+        "gross_error": 3
+      },
+      "F3": {
+        "stock_answer": 81,
+        "near_miss": 5,
+        "factor_of_2": 4,
+        "gross_error": 1
+      },
+      "F4": {
+        "near_miss": 35,
+        "gross_error": 35,
+        "bazett_misapplied": 31,
+        "raw_qt": 15
+      },
+      "F5": {
+        "pr_misread": 23,
+        "label_unexplained": 20,
+        "rule_misapplied": 14
+      },
+      "F6": {
+        "sign_flip": 35,
+        "gross_error": 30,
+        "near_miss": 25,
+        "missed_st_shift": 10,
+        "factor_of_2": 3,
+        "unparsed": 1
+      },
+      "F7": {
+        "extra_pvc": 5
+      },
+      "F8": {
+        "gross_error": 50,
+        "near_miss": 15,
+        "sign_flip": 14,
+        "box_rule_rate": 7,
+        "calibration_trap": 4,
+        "factor_of_2": 1,
+        "missed_st_shift": 1,
+        "six_second_count": 1
+      }
+    }
+  },
+  "tracking": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "family": "F1",
+      "runs": 140,
+      "distinct_answers": 25,
+      "modal_answer": 100.0,
+      "modal_share": 0.2,
+      "rho": 0.5191255397
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "family": "F2",
+      "runs": 140,
+      "distinct_answers": 3,
+      "modal_answer": 160.0,
+      "modal_share": 0.9714285714,
+      "rho": 0.0113187349
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "family": "F3",
+      "runs": 140,
+      "distinct_answers": 3,
+      "modal_answer": 80.0,
+      "modal_share": 0.9285714286,
+      "rho": 0.2134302967
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "family": "F4",
+      "runs": 140,
+      "distinct_answers": 67,
+      "modal_answer": 465.0,
+      "modal_share": 0.0785714286,
+      "rho": 0.1427846944
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "family": "F6",
+      "runs": 139,
+      "distinct_answers": 12,
+      "modal_answer": 2.0,
+      "modal_share": 0.3956834532,
+      "rho": 0.0048381819
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "family": "F8",
+      "runs": 140,
+      "distinct_answers": 44,
+      "modal_answer": 80.0,
+      "modal_share": 0.1285714286,
+      "rho": 0.9308339511
+    }
+  ]
+}

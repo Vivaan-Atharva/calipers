@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calipers demo · {{ v.task.task_id }}</title>
+<style>
+{{ base_css|safe }}
+.top { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+.brand { margin-right: auto; }
+.wordmark { font-size: 1.6rem; font-weight: 750; letter-spacing: 0.02em; }
+.wordmark span { color: var(--accent-ink); }
+.tagline { color: var(--ink-2); font-size: 0.9rem; }
+.tmeta { text-align: right; font-size: 0.88rem; color: var(--ink-2); }
+.tmeta .tid { font-family: var(--mono); font-size: 1.15rem; color: var(--ink); font-weight: 600; }
+.timings { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 0.84rem; }
+.pill { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 2px 10px; }
+.pill b { font-variant-numeric: tabular-nums; }
+.notes { margin: 10px 0 0; padding: 8px 12px; border-left: 4px solid var(--warning); background: var(--surface); font-size: 0.88rem; }
+.notes div + div { margin-top: 2px; }
+.q { font-size: 1.45rem; font-weight: 600; margin: 4px 0 12px; max-width: 60em; }
+.answer { margin-top: 12px; }
+.ans-val { font-size: 2.6rem; font-weight: 700; }
+.ans-val .u { font-size: 1.1rem; font-weight: 500; color: var(--ink-2); margin-left: 6px; }
+.ans-tol { font-size: 1.2rem; margin-left: 14px; color: var(--ink-2); }
+.yours { margin-top: 6px; font-size: 1rem; }
+.status { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; letter-spacing: 0.04em; font-size: 0.85rem; }
+.status svg { width: 18px; height: 18px; flex: none; }
+.st-pass svg { fill: var(--good); } .st-fail svg { fill: var(--critical); } .st-none svg { fill: var(--ink-2); }
+.badges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.badge { border: 1px solid var(--border); border-top: 4px solid var(--ink-2); border-radius: 8px; padding: 10px 14px; }
+.badge.ok { border-top-color: var(--good); } .badge.bad { border-top-color: var(--critical); }
+.badge h3 { margin: 6px 0 6px; font-size: 1rem; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; font-size: 0.95rem; }
+.kv dt { color: var(--ink-2); } .kv dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kv dd.big { font-size: 1.35rem; }
+.ocr { font-family: var(--mono); white-space: pre; background: var(--page); border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; font-size: 0.95rem; overflow-x: auto; }
+.extra { font-size: 0.8rem; color: var(--ink-2); margin-top: 6px; }
+.verdict { margin-top: 10px; font-size: 0.98rem; }
+.live { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: center; }
+.live .model { font-family: var(--mono); font-size: 1.05rem; font-weight: 600; }
+.ansline { font-family: var(--mono); font-size: 1.7rem; font-weight: 700; margin: 4px 0; }
+.live-side { text-align: right; }
+.live-side .lat { font-size: 1.6rem; font-weight: 650; }
+details summary { cursor: pointer; color: var(--accent-ink); font-size: 0.9rem; margin-top: 8px; }
+pre.resp { white-space: pre-wrap; font-family: var(--mono); font-size: 0.85rem; background: var(--page); padding: 10px; border-radius: 6px; max-height: 260px; overflow: auto; }
+.sample { display: inline-block; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 4px;
+  background: var(--warning); color: #0b0b0b; }
+.src { font-size: 0.85rem; color: var(--ink-2); }
+.chart { position: relative; width: 100%; }
+.chart svg { display: block; overflow: visible; }
+.chart text { font-family: var(--font); fill: var(--ink); }
+.chart .t2 { fill: var(--ink-2); font-size: 13px; }
+.chart .gridl { stroke: var(--grid); stroke-width: 1; }
+.chart .axisl { stroke: var(--axis); stroke-width: 1; }
+.chart .band { fill: var(--accent-wash); }
+.chart .ref { stroke: var(--ink); stroke-width: 1.5; }
+.chart .dot-ok { fill: var(--right); stroke: var(--surface); stroke-width: 2; }
+.chart .dot-bad { fill: var(--wrong); stroke: var(--surface); stroke-width: 2; }
+.chart .dot-na { fill: var(--surface); stroke: var(--ink-2); stroke-width: 2; }
+.chart .ci-track { stroke: var(--grid); stroke-width: 2; }
+.chart .ci-bar { fill: var(--accent); }
+.chart .ci-pt { fill: var(--ink); stroke: var(--surface); stroke-width: 2; }
+.chart .thr { stroke: var(--ink-2); stroke-width: 1.5; }
+.chart .bar { fill: var(--accent); }
+.chart .hit { fill: transparent; cursor: default; }
+.chart .hit:hover + .lift, .chart .lift.on { opacity: 0.75; }
+.stamp-EASY { stroke: var(--good); fill: rgba(10,172,35,0.10); }
+.stamp-UNSTABLE { stroke: var(--warning); fill: rgba(251,179,21,0.14); }
+.stamp-HARD { stroke: var(--critical); fill: rgba(220,60,61,0.10); }
+.stamp-NO_DATA { stroke: var(--axis); fill: none; }
+.stamp-text { font-weight: 800; letter-spacing: 0.08em; font-size: 14px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.86rem; color: var(--ink-2); margin: 6px 0 4px; }
+.legend svg { vertical-align: -3px; margin-right: 5px; }
+.tip { position: absolute; z-index: 30; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--border);
+  box-shadow: 0 2px 10px rgba(0,0,0,.18); border-radius: 6px; padding: 6px 10px; font-size: 0.85rem; white-space: nowrap; }
+.tip b { font-size: 1rem; display: block; }
+.tip span { color: var(--ink-2); }
+table.tv { border-collapse: collapse; font-size: 0.85rem; margin-top: 6px; }
+table.tv th, table.tv td { border-bottom: 1px solid var(--grid); padding: 3px 10px; text-align: left; font-variant-numeric: tabular-nums; }
+.flipwrap { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: center; }
+.stat .sv { font-size: 3rem; font-weight: 700; line-height: 1.05; }
+.stat .sl { font-size: 0.9rem; color: var(--ink-2); }
+.foot { font-size: 0.82rem; color: var(--ink-2); margin-top: 18px; }
+@media (max-width: 900px) { .badges { grid-template-columns: 1fr; } .flipwrap { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pass" viewBox="0 0 20 20"><path d="M10 1a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-1.3 13.2L4.6 10.1l1.6-1.6 2.5 2.5 5.1-5.1 1.6 1.6-6.7 6.7z"/></symbol>
+  <symbol id="i-fail" viewBox="0 0 20 20"><path d="M10 1a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm3.9 11.5-1.4 1.4L10 11.4l-2.5 2.5-1.4-1.4L8.6 10 6.1 7.5l1.4-1.4L10 8.6l2.5-2.5 1.4 1.4L11.4 10l2.5 2.5z"/></symbol>
+  <symbol id="i-none" viewBox="0 0 20 20"><path d="M10 1a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm4 10H6V9h8v2z"/></symbol>
+</svg>
+<div class="wrap">
+<header class="top">
+  <div class="brand">
+    <div class="wordmark">Calipers<span>.</span></div>
+    <div class="tagline">Verified synthetic ECG measurement tasks · reliability certificates for vision-language models</div>
+  </div>
+  <div class="tmeta">
+    <div class="tid" id="task-id">{{ v.task.task_id }}</div>
+    <div>{{ v.task.family }}{% if v.task.family_name %} · {{ v.task.family_name }}{% endif %} · seed {{ v.task.seed }} · difficulty {{ v.task.difficulty }} · generator {{ v.task.generator_version }}</div>
+    <div>Built {{ v.built_at }} in <b class="num">{{ v.build_seconds }}</b> s · {{ v.source }}</div>
+  </div>
+  <button class="btn" id="theme" type="button" aria-label="Switch light or dark theme">Dark</button>
+</header>
+<div class="timings" aria-label="Stage timings">
+  {% for t in v.timings %}<span class="pill">{{ t.stage }} <b>{{ t.seconds }} s</b>{% if t.note %} <span class="muted">({{ t.note }})</span>{% endif %}</span>{% endfor %}
+</div>
+{% if v.notes %}<div class="notes">{% for n in v.notes %}<div>{{ n }}</div>{% endfor %}</div>{% endif %}
+
+<section class="card" id="measure">
+  <div class="card-head"><span class="step">1</span><h2>Measure it yourself</h2>
+    <p class="sub">Drag across the strip to place calipers A and B (drag vertically too for ΔmV). Drag a line to move it.</p></div>
+  <div class="cal-stage" id="stage" tabindex="0" role="application" aria-label="ECG strip with calipers. Drag to measure, arrow keys to nudge.">
+    <img class="cal-img" id="strip" alt="Lead II ECG rhythm strip, task {{ v.task.task_id }}" draggable="false" src="{{ v.image_uri }}">
+    <svg class="cal-svg" aria-hidden="true"></svg>
+    <div class="cal-tag" hidden></div>
+    <canvas class="cal-loupe" hidden></canvas>
+  </div>
+  <div id="readout">
+    <div class="readout">
+      <div class="ro"><div class="ro-label">Δt (A to B)</div><div class="ro-val num"><span data-cal-out="dt">—</span><span class="u">ms</span></div></div>
+      <div class="ro"><div class="ro-label">Equivalent rate (60000 / Δt)</div><div class="ro-val num"><span data-cal-out="rate">—</span><span class="u">bpm</span></div></div>
+      <div class="ro"><div class="ro-label">ΔV (B relative to A)</div><div class="ro-val num"><span data-cal-out="dv">—</span><span class="u">mV</span></div></div>
+      <div class="ro"><div class="ro-label">On paper (horizontal × vertical)</div><div class="ro-val num"><span data-cal-out="dxmm">—</span><span class="u">×</span> <span data-cal-out="dymm">—</span><span class="u">mm</span></div></div>
+    </div>
+    <div class="toolbar">
+      <span class="calib">Calibration read from strip: <b>{{ v.cal.speed }} mm/s</b>, <b>{{ v.cal.gain }} mm/mV</b> <span class="muted">({{ v.cal.ppm }} px/mm)</span></span>
+      <label><input type="checkbox" data-cal-toggle="snap"> Snap to 1 mm grid</label>
+      <label><input type="checkbox" data-cal-toggle="loupe" checked> Magnifier</label>
+      <label><input type="checkbox" data-cal-toggle="march"> March interval</label>
+      <button class="btn" type="button" data-cal-action="clear">Clear</button>
+    </div>
+    <p class="hint"><span data-cal-out="state"></span> Keys: <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> nudge the active line 1 px (<kbd>Shift</kbd> 1 mm) · <kbd>Space</kbd> switch A/B · <kbd>G</kbd> snap · <kbd>M</kbd> magnifier · <kbd>Esc</kbd> clear</p>
+  </div>
+</section>
+
+<section class="card" id="question">
+  <div class="card-head"><span class="step">2</span><h2>The question</h2><p class="sub">exactly as the models see it, below the same image</p></div>
+  <p class="q" id="qtext">{{ v.task.question }}</p>
+  <button class="btn primary" id="reveal" type="button">Reveal answer</button>
+  <div class="answer" id="answer" hidden>
+    <span class="ans-val num">{{ v.task.answer_str }}<span class="u">{{ v.task.unit }}</span></span>
+    {% if v.task.tol_str %}<span class="ans-tol">accepted ± {{ v.task.tol_str }}</span>{% endif %}
+    <div class="src">Computed from the generator's wave fiducials, exact by construction, never from the image.</div>
+    <div class="yours" id="yours"></div>
+  </div>
+</section>
+
+<section class="card" id="checks">
+  <div class="card-head"><span class="step">3</span><h2>Verified three ways</h2><p class="sub">a task ships only if all three independent checks pass</p></div>
+  <div class="badges">
+  {% for b in v.badges %}
+    <div class="badge {{ 'ok' if b.state == 'pass' else ('bad' if b.state == 'fail' else '') }}" data-check="{{ b.name }}">
+      <span class="status st-{{ b.state }}"><svg aria-hidden="true"><use href="#i-{{ b.state }}"/></svg>{{ b.state_label }}</span>
+      <h3>{{ b.title }}</h3>
+      {% if b.ocr_text is not none %}<div class="ocr">{{ b.ocr_text }}</div>{% endif %}
+      {% if b.rows %}<dl class="kv">{% for r in b.rows %}<dt>{{ r[0] }}</dt><dd class="{{ 'big' if loop.index <= 2 else '' }}">{{ r[1] }}</dd>{% endfor %}</dl>{% endif %}
+      {% if b.reason %}<div class="extra">reason: <span class="mono">{{ b.reason }}</span></div>{% endif %}
+      {% if b.extra %}<div class="extra">{% for e in b.extra %}{{ e[0] }} {{ e[1] }}{% if not loop.last %} · {% endif %}{% endfor %}</div>{% endif %}
+    </div>
+  {% endfor %}
+  </div>
+  <div class="verdict"><span class="status st-{{ 'pass' if v.verdict.ok else 'fail' }}"><svg aria-hidden="true"><use href="#i-{{ 'pass' if v.verdict.ok else 'fail' }}"/></svg></span> {{ v.verdict.text }}</div>
+</section>
+
+<section class="card" id="live">
+  <div class="card-head"><span class="step">4</span><h2>A model answers</h2><p class="sub">{{ v.live.source_label }}</p></div>
+  {% if v.live.text %}
+  <div class="live">
+    <div>
+      <div class="model">{{ v.live.model }}</div>
+      <div class="ansline">{{ v.live.answer_line or '(no ANSWER line)' }}</div>
+      <span class="status st-{{ v.live.state }}"><svg aria-hidden="true"><use href="#i-{{ v.live.state }}"/></svg>{{ v.live.state_label }}</span>
+      <span class="muted">parsed: <span class="mono">{{ v.live.parsed_str }}</span>{% if v.task.tol_str %} · reference {{ v.task.answer_str }} ± {{ v.task.tol_str }}{% endif %}</span>
+    </div>
+    <div class="live-side"><div class="lat num">{{ v.live.latency_str }}</div><div class="muted">latency{% if v.live.cached_at %} · cached {{ v.live.cached_at }}{% endif %}</div></div>
+  </div>
+  <details><summary>Full response</summary><pre class="resp">{{ v.live.text }}</pre></details>
+  {% else %}
+  <p class="muted">{{ v.live.empty_text }}</p>
+  {% endif %}
+  {% if v.live.error %}<div class="extra">{{ v.live.error }}</div>{% endif %}
+</section>
+
+<section class="card" id="certificate">
+  <div class="card-head"><span class="step">5</span><h2>Certificate</h2>
+    {% if v.cert_sample %}<span class="sample">SAMPLE DATA</span>{% endif %}
+    <p class="sub">each model answered the same task {{ v.cert_runs }} times · label from the Wilson 95 % interval: HARD if upper &lt; 50 %, EASY if lower &gt; 50 %, else UNSTABLE</p></div>
+  <div class="src" id="cert-task"></div>
+  <div class="legend" aria-hidden="true">
+    <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="var(--right)"/></svg>correct run</span>
+    <span><svg width="14" height="14"><path d="M7 1.5 12.5 7 7 12.5 1.5 7z" fill="var(--wrong)"/></svg>wrong run</span>
+    <span><svg width="14" height="14"><circle cx="7" cy="7" r="4.5" fill="none" stroke="var(--ink-2)" stroke-width="2"/></svg>no parsable answer</span>
+    <span><svg width="22" height="14"><rect x="1" y="1" width="20" height="12" fill="var(--accent-wash)"/><line x1="11" y1="0" x2="11" y2="14" stroke="var(--ink)" stroke-width="1.5"/></svg>reference ± tolerance</span>
+    <span><svg width="26" height="14"><rect x="1" y="4" width="24" height="6" rx="3" fill="var(--accent)"/><circle cx="15" cy="7" r="4" fill="var(--ink)"/></svg>accuracy and Wilson 95 % CI</span>
+  </div>
+  <div class="chart" id="cert-chart"></div>
+  <details><summary>Show as table</summary><div id="cert-table"></div></details>
+  <div class="src">{{ v.cert_source }}</div>
+</section>
+
+<section class="card" id="audit">
+  <div class="card-head"><span class="step">6</span><h2>3-run flip audit</h2>
+    {% if v.audit_sample %}<span class="sample">SAMPLE DATA</span>{% endif %}
+    <p class="sub">share of items whose 3-run "stumped" verdict would differ from the {{ v.cert_runs }}-run verdict (exact hypergeometric expectation over all 3-run subsets, no extra API calls)</p></div>
+  <div class="flipwrap">
+    <div class="stat" id="flip-stat"></div>
+    <div class="chart" id="flip-chart"></div>
+  </div>
+  <details><summary>Show as table</summary><div id="flip-table"></div></details>
+  <div class="src">{{ v.audit_source }}</div>
+</section>
+
+<div class="foot">Reproduce: <span class="mono">calipers demo --seed {{ v.task.seed }} --family {{ v.task.family }}</span> · same seed gives the same strip, byte for byte. Calipers is an evaluation tool, not a diagnostic device.</div>
+</div>
+
+<script type="application/json" id="payload">{{ payload_json|safe }}</script>
+<script id="caliper-js">
+{{ caliper_js|safe }}
+</script>
+<script>
+(function () {
+  'use strict';
+  var P = JSON.parse(document.getElementById('payload').textContent);
+  var NS = document.querySelector('.cal-svg').namespaceURI;
+  var F = Caliper.fmt;
+
+  /* ---- calipers ---- */
+  var cal = new Caliper(document.getElementById('stage'), P.cal, {readout: document.getElementById('readout')});
+  Caliper.wire(cal, document.getElementById('measure'));
+
+  /* ---- theme ---- */
+  var themeBtn = document.getElementById('theme');
+  themeBtn.addEventListener('click', function () {
+    var dark = document.documentElement.getAttribute('data-theme') !== 'dark';
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    themeBtn.textContent = dark ? 'Light' : 'Dark';
+  });
+
+  /* ---- reveal + compare with the judge's calipers ---- */
+  var T = P.task;
+  function yourReading() {
+    var m = cal.measurement(), unit = (T.unit || '').toLowerCase(), fam = T.measure_family;
+    if (m.n !== 2) return null;
+    if (unit === 'bpm' && m.rate_bpm) return {v: m.rate_bpm, d: 1, what: 'rate'};
+    if (unit === 'ms' && (fam === 'F2' || fam === 'F3')) return {v: m.dt_ms, d: 0, what: 'Δt'};
+    if (unit === 'mm' && m.has_dv) return {v: m.dy_mm, d: 1, what: 'vertical distance'};
+    if (unit === 'mv' && m.has_dv) return {v: m.dmv, d: 2, what: 'ΔV'};
+    return null;
+  }
+  function showYours() {
+    var el = document.getElementById('yours'), r = yourReading();
+    el.textContent = '';
+    if (!r || typeof T.answer !== 'number') return;
+    var ok = Math.abs(r.v - T.answer) <= (T.tolerance_abs || 0) + 1e-9;
+    var s = document.createElement('span');
+    s.className = 'status st-' + (ok ? 'pass' : 'fail');
+    s.innerHTML = '<svg aria-hidden="true"><use href="#i-' + (ok ? 'pass' : 'fail') + '"/></svg>';
+    s.appendChild(document.createTextNode(ok ? 'WITHIN TOLERANCE' : 'OUTSIDE TOLERANCE'));
+    el.appendChild(document.createTextNode('Your calipers (' + r.what + '): ' + F.num(r.v, r.d) + ' ' + T.unit + '  '));
+    el.appendChild(s);
+  }
+  cal.opts.onChange = function () { if (!document.getElementById('answer').hidden) showYours(); };
+  document.getElementById('reveal').addEventListener('click', function () {
+    var a = document.getElementById('answer'), btn = this;
+    a.hidden = !a.hidden;
+    btn.textContent = a.hidden ? 'Reveal answer' : 'Hide answer';
+    showYours();
+  });
+
+  /* ---- chart helpers ---- */
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) if (attrs.hasOwnProperty(k)) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function text(parent, x, y, s, attrs) {
+    var t = el('text', attrs || {}, parent); t.setAttribute('x', x); t.setAttribute('y', y); t.textContent = s; return t;
+  }
+  function niceTicks(a, b, n) {
+    var span = b - a, step = Math.pow(10, Math.floor(Math.log(span / n) / Math.LN10)), err = n / span * step;
+    if (err <= 0.15) step *= 10; else if (err <= 0.35) step *= 5; else if (err <= 0.75) step *= 2;
+    var out = [];
+    for (var v = Math.ceil(a / step) * step; v <= b + 1e-9; v += step) out.push(+v.toFixed(10));
+    return out;
+  }
+  function fmtv(v) { return typeof v === 'number' ? (Math.abs(v) >= 100 ? v.toFixed(0) : +v.toFixed(2) + '') : String(v); }
+  function short(s, n) { s = String(s); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+  function pct(v, d) { return v === null || v === undefined || !isFinite(v) ? '—' : (100 * v).toFixed(d === undefined ? 0 : d) + ' %'; }
+  var tip = null;
+  function showTip(host, evt, main, sub) {
+    if (!tip) { tip = document.createElement('div'); tip.className = 'tip'; }
+    host.appendChild(tip);
+    tip.textContent = '';
+    var b = document.createElement('b'); b.textContent = main; tip.appendChild(b);
+    var s = document.createElement('span'); s.textContent = sub; tip.appendChild(s);
+    var r = host.getBoundingClientRect(), x = evt.clientX - r.left, y = evt.clientY - r.top;
+    tip.style.left = Math.min(x + 14, r.width - tip.offsetWidth - 4) + 'px';
+    tip.style.top = (y - tip.offsetHeight - 10) + 'px';
+    tip.hidden = false;
+  }
+  function hideTip() { if (tip) tip.hidden = true; }
+  function hover(target, host, main, sub, lift) {
+    var on = function (e) { showTip(host, e, main, sub); if (lift) lift.classList.add('on'); };
+    target.addEventListener('pointermove', on);
+    target.addEventListener('pointerenter', on);
+    target.addEventListener('pointerleave', function () { hideTip(); if (lift) lift.classList.remove('on'); });
+  }
+  function table(host, head, rows) {
+    var t = document.createElement('table'); t.className = 'tv';
+    var tr = t.insertRow();
+    head.forEach(function (h) { var th = document.createElement('th'); th.textContent = h; tr.appendChild(th); });
+    rows.forEach(function (r) { var row = t.insertRow(); r.forEach(function (c) { row.insertCell().textContent = c; }); });
+    host.textContent = ''; host.appendChild(t);
+  }
+
+  /* ---- certificate: dot plot + Wilson CI + stamp ---- */
+  function renderCert() {
+    var C = P.certificate, host = document.getElementById('cert-chart');
+    host.textContent = '';
+    var info = document.getElementById('cert-task');
+    info.textContent = 'Task ' + C.task_id + (C.question ? ' · ' + C.question : '') +
+      (C.ref !== null && C.ref !== undefined ? ' · reference ' + fmtv(C.ref) + (C.unit ? ' ' + C.unit : '') +
+       (C.tol ? ' ± ' + fmtv(C.tol) : '') : '');
+    var models = C.models || [];
+    if (!models.length) { host.textContent = 'No certificate rows.'; return; }
+    var W = Math.max(640, host.clientWidth), nameW = 200, kW = 78, ciW = 210, stW = 128, gap = 16;
+    var x0 = nameW, x1 = W - kW - ciW - stW - 3 * gap - 46, naX = x1 + 26;
+    var isLabel = C.answer_type === 'label';
+    // x scale
+    var sx, ticks = [], cats = [], clipped = function () { return false; };
+    var vals = [];
+    models.forEach(function (m) { m.runs.forEach(function (r) { if (r.value !== null && r.value !== undefined) vals.push(r.value); }); });
+    if (isLabel) {
+      cats = (C.labels && C.labels.length ? C.labels.slice() : []);
+      vals.forEach(function (v) { if (cats.indexOf(v) < 0) cats.push(v); });
+      if (C.ref !== null && cats.indexOf(C.ref) < 0) cats.push(C.ref);
+      sx = function (v) { var i = cats.indexOf(v); return x0 + (i + 0.5) * (x1 - x0) / cats.length; };
+    } else {
+      var ref = +C.ref, tol = +C.tol || 0, span = tol > 0 ? 3 * tol : 2, cap = tol > 0 ? 10 * tol : 10;
+      vals.forEach(function (v) { span = Math.max(span, Math.min(cap, Math.abs(v - ref))); });
+      var d0 = ref - span * 1.1, d1 = ref + span * 1.1;
+      sx = function (v) { return x0 + (Math.max(d0, Math.min(d1, v)) - d0) / (d1 - d0) * (x1 - x0); };
+      clipped = function (v) { return v < d0 || v > d1; };
+      ticks = niceTicks(d0, d1, 6);
+    }
+    // stacks
+    var step = 8, maxStack = 1, laid = models.map(function (m) {
+      var bins = {}, out = [];
+      m.runs.forEach(function (r) {
+        var na = r.value === null || r.value === undefined, x = na ? naX : sx(r.value);
+        var key = na ? 'na' : Math.round(x / 11);
+        bins[key] = (bins[key] || []); bins[key].push({r: r, x: x, na: na});
+      });
+      Object.keys(bins).forEach(function (k) {
+        var b = bins[k]; maxStack = Math.max(maxStack, b.length);
+        b.forEach(function (d, i) { d.off = (i - (b.length - 1) / 2) * step; out.push(d); });
+      });
+      return out;
+    });
+    var rowH = Math.max(46, Math.min(96, maxStack * step + 24)), headH = 30, axisH = 34;
+    var H = headH + rowH * models.length + axisH;
+    var svg = el('svg', {width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'img',
+      'aria-label': 'Dot plot of every run per model with Wilson confidence intervals and labels'}, host);
+    var ciX0 = W - stW - gap - ciW, ciX1 = W - stW - gap - 10, kX = ciX0 - gap - kW / 2;
+    var cx = function (p) { return ciX0 + p * (ciX1 - ciX0); };
+    text(svg, 0, 18, 'Model', {'class': 't2'});
+    text(svg, x0, 18, 'Answer of each run', {'class': 't2'});
+    text(svg, naX, 18, 'n/a', {'class': 't2', 'text-anchor': 'middle'});
+    text(svg, kX, 18, 'Correct', {'class': 't2', 'text-anchor': 'middle'});
+    text(svg, ciX0, 18, 'Accuracy, Wilson 95 % CI', {'class': 't2'});
+    text(svg, W - stW / 2, 18, 'Label', {'class': 't2', 'text-anchor': 'middle'});
+    var top = headH, bot = headH + rowH * models.length;
+    // gridlines, band, reference
+    if (isLabel) {
+      cats.forEach(function (c) { el('line', {x1: sx(c), x2: sx(c), y1: top, y2: bot, 'class': 'gridl'}, svg); });
+      if (C.ref !== null) {
+        var bw = (x1 - x0) / cats.length * 0.7;
+        el('rect', {x: sx(C.ref) - bw / 2, y: top, width: bw, height: bot - top, 'class': 'band'}, svg);
+      }
+    } else {
+      ticks.forEach(function (t) { el('line', {x1: sx(t), x2: sx(t), y1: top, y2: bot, 'class': 'gridl'}, svg); });
+      if (+C.tol > 0) el('rect', {x: sx(+C.ref - +C.tol), y: top, width: sx(+C.ref + +C.tol) - sx(+C.ref - +C.tol), height: bot - top, 'class': 'band'}, svg);
+      el('line', {x1: sx(+C.ref), x2: sx(+C.ref), y1: top - 4, y2: bot, 'class': 'ref'}, svg);
+    }
+    [0.5].forEach(function (p) { el('line', {x1: cx(p), x2: cx(p), y1: top, y2: bot, 'class': 'thr'}, svg); });
+    models.forEach(function (m, i) {
+      var y = top + rowH * i + rowH / 2;
+      if (i > 0) el('line', {x1: 0, x2: W, y1: top + rowH * i, y2: top + rowH * i, 'class': 'gridl'}, svg);
+      var nm = text(svg, 0, y + 5, short(m.model, 24), {'font-size': 15, 'font-weight': 600});
+      el('title', {}, nm).textContent = m.model;
+      laid[i].forEach(function (d) {
+        var yy = y + d.off, r = d.r, mark, cls = d.na ? 'dot-na' : (r.correct ? 'dot-ok' : 'dot-bad');
+        if (d.na || r.correct) mark = el('circle', {cx: d.x, cy: yy, r: d.na ? 4.5 : 5, 'class': cls + ' lift'}, null);
+        else mark = el('path', {d: 'M' + d.x + ' ' + (yy - 6) + 'l6 6-6 6-6-6z', 'class': cls + ' lift'}, null);
+        var hit = el('circle', {cx: d.x, cy: yy, r: 12, 'class': 'hit'}, svg);
+        svg.appendChild(mark);
+        if (!d.na && clipped(r.value)) {
+          var right = d.x > (x0 + x1) / 2;
+          el('path', {d: right ? 'M' + (d.x + 9) + ' ' + (yy - 4) + 'l5 4-5 4z' : 'M' + (d.x - 9) + ' ' + (yy - 4) + 'l-5 4 5 4z',
+                      'class': 'dot-bad'}, svg);
+        }
+        hover(hit, host, d.na ? 'no answer' : (clipped(r.value) ? 'off scale: ' : '') + fmtv(r.value) + (C.unit && !isLabel ? ' ' + C.unit : ''),
+              m.model + ' · run ' + r.run_idx + ' · ' + (d.na ? (r.status || 'unparsed') : (r.correct ? 'correct' : 'wrong')), mark);
+      });
+      text(svg, kX, y + 7, m.k + '/' + m.n, {'text-anchor': 'middle', 'font-size': 20, 'font-weight': 650});
+      el('line', {x1: cx(0), x2: cx(1), y1: y, y2: y, 'class': 'ci-track'}, svg);
+      var lo = +m.lo, hi = +m.hi, acc = m.n ? m.k / m.n : 0;
+      var bar = el('rect', {x: cx(lo), y: y - 4, width: Math.max(4, cx(hi) - cx(lo)), height: 8, rx: 4, 'class': 'ci-bar lift'}, svg);
+      el('circle', {cx: cx(acc), cy: y, r: 5, 'class': 'ci-pt'}, svg);
+      var ciHit = el('rect', {x: cx(0), y: y - 14, width: cx(1) - cx(0), height: 28, 'class': 'hit'}, svg);
+      hover(ciHit, host, pct(acc) + ' correct', 'Wilson 95 % CI ' + pct(lo) + ' to ' + pct(hi) +
+            (m.p_flip3 !== null && m.p_flip3 !== undefined ? ' · 3-run flip chance ' + pct(m.p_flip3) : ''), bar);
+      var g = el('g', {transform: 'rotate(-3 ' + (W - stW / 2) + ' ' + y + ')'}, svg);
+      el('rect', {x: W - stW + 6, y: y - 15, width: stW - 12, height: 30, rx: 4, 'stroke-width': 2.5, 'class': 'stamp-' + m.label}, g);
+      text(g, W - stW / 2, y + 5, m.label === 'NO_DATA' ? 'NO DATA' : m.label, {'text-anchor': 'middle', 'class': 'stamp-text'});
+    });
+    el('line', {x1: x0, x2: x1, y1: bot, y2: bot, 'class': 'axisl'}, svg);
+    if (isLabel) cats.forEach(function (c) { text(svg, sx(c), bot + 20, c, {'class': 't2', 'text-anchor': 'middle'}); });
+    else ticks.forEach(function (t) { text(svg, sx(t), bot + 20, fmtv(t), {'class': 't2 num', 'text-anchor': 'middle'}); });
+    if (!isLabel && C.unit) text(svg, x1, bot + 20, C.unit, {'class': 't2', 'text-anchor': 'start', dx: 10});
+    el('line', {x1: cx(0), x2: cx(1), y1: bot, y2: bot, 'class': 'axisl'}, svg);
+    [[0, '0 %'], [0.5, '50 %'], [1, '100 %']].forEach(function (t) {
+      text(svg, cx(t[0]), bot + 20, t[1], {'class': 't2', 'text-anchor': 'middle'});
+    });
+    table(document.getElementById('cert-table'), ['model', 'answers (run order)', 'k', 'n', 'CI low', 'CI high', 'label', 'p flip (3-run)'],
+      models.map(function (m) {
+        return [m.model, m.runs.map(function (r) { return (r.value === null || r.value === undefined ? 'n/a' : fmtv(r.value)) + (r.correct ? '' : '✗'); }).join(', '),
+                m.k, m.n, pct(m.lo, 1), pct(m.hi, 1), m.label, pct(m.p_flip3, 1)];
+      }));
+  }
+
+  /* ---- flip audit: one bar per model ---- */
+  function renderFlip() {
+    var A = P.audit, host = document.getElementById('flip-chart'), stat = document.getElementById('flip-stat');
+    host.textContent = ''; stat.textContent = '';
+    var rows = A.per_model || [];
+    var sv = document.createElement('div'); sv.className = 'sv'; sv.textContent = pct(A.overall_flip_share);
+    var sl = document.createElement('div'); sl.className = 'sl';
+    sl.textContent = 'of (task, model) items would get a different verdict from a 3-run eval' +
+      (A.n_items ? ' (' + A.n_items + ' items)' : '') +
+      (A.first3_flip_share !== null && A.first3_flip_share !== undefined ? '. Observed with each item’s first 3 runs: ' + pct(A.first3_flip_share) + '.' : '.');
+    stat.appendChild(sv); stat.appendChild(sl);
+    if (!rows.length) { host.textContent = 'No audit rows.'; return; }
+    var W = Math.max(420, host.clientWidth), nameW = 210, valW = 64, rowH = 38, barH = 20, axisH = 28;
+    var H = rowH * rows.length + axisH, x0 = nameW, x1 = W - valW;
+    var mx = 0; rows.forEach(function (r) { mx = Math.max(mx, r.flip_share || 0); });
+    var ticks = niceTicks(0, Math.max(0.05, mx * 1.1), 5), dmax = ticks[ticks.length - 1];
+    var sx = function (v) { return x0 + (v / dmax) * (x1 - x0); };
+    var svg = el('svg', {width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'img',
+      'aria-label': 'Bar chart of the 3-run flip share per model'}, host);
+    ticks.forEach(function (t) { el('line', {x1: sx(t), x2: sx(t), y1: 0, y2: H - axisH, 'class': 'gridl'}, svg);
+      text(svg, sx(t), H - 8, pct(t), {'class': 't2 num', 'text-anchor': 'middle'}); });
+    rows.forEach(function (r, i) {
+      var y = i * rowH + (rowH - barH) / 2, v = r.flip_share || 0, xe = sx(v), w = xe - x0, rr = Math.min(4, w);
+      text(svg, nameW - 12, y + barH / 2 + 5, short(r.model, 26), {'text-anchor': 'end', 'font-size': 15});
+      var d = 'M' + x0 + ' ' + y + 'H' + (xe - rr) + 'Q' + xe + ' ' + y + ' ' + xe + ' ' + (y + rr) +
+              'V' + (y + barH - rr) + 'Q' + xe + ' ' + (y + barH) + ' ' + (xe - rr) + ' ' + (y + barH) + 'H' + x0 + 'Z';
+      var bar = el('path', {d: d, 'class': 'bar lift'}, svg);
+      text(svg, xe + 8, y + barH / 2 + 5, pct(v, 1), {'font-size': 15, 'font-weight': 600, 'class': 'num'});
+      var hit = el('rect', {x: 0, y: i * rowH, width: W, height: rowH, 'class': 'hit'}, svg);
+      hover(hit, host, pct(v, 1), r.model + (r.n_scored ? ' · expected ' + (+r.expected_flips || 0).toFixed(1) + ' of ' + r.n_scored + ' items flip' : ''), bar);
+    });
+    el('line', {x1: x0, x2: x0, y1: 0, y2: H - axisH, 'class': 'axisl'}, svg);
+    table(document.getElementById('flip-table'), ['model', 'flip share', 'expected flips', 'items scored'],
+      rows.map(function (r) { return [r.model, pct(r.flip_share, 1), r.expected_flips === null || r.expected_flips === undefined ? '—' : (+r.expected_flips).toFixed(2), r.n_scored === undefined ? '—' : r.n_scored]; }));
+  }
+
+  function safe(fn, id) {
+    try { fn(); } catch (e) { var h = document.getElementById(id); if (h) h.textContent = 'Chart failed to render: ' + e.message; }
+  }
+  function all() { safe(renderCert, 'cert-chart'); safe(renderFlip, 'flip-chart'); }
+  all();
+  var tmr = 0;
+  window.addEventListener('resize', function () { clearTimeout(tmr); tmr = setTimeout(all, 120); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "calipers"
+version = "0.1.0"
+description = "Verified synthetic ECG measurement tasks with a reliability certificate for vision-language models"
+requires-python = ">=3.12"
+readme = "README.md"
+
+[project.scripts]
+calipers = "calipers.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["calipers*"]
+
+[tool.setuptools.package-data]
+calipers = ["gen/fonts/*", "eval/*.yaml", "report/templates/*.html", "demo/*.html", "demo/*.js", "demo/*.css"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

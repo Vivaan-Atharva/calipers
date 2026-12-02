@@ -1,0 +1,544 @@
+{
+  "version": 1,
+  "draws": 3,
+  "z": 1.959964,
+  "definitions": {
+    "item": "one (task, model) pair answered n times",
+    "status_rules": "error runs excluded from n; truncated and unparsed runs count as wrong",
+    "label": "HARD if Wilson-95 upper < 0.5; EASY if Wilson-95 lower > 0.5; else UNSTABLE",
+    "p_flip": "k/n>0.5: P(X<=1); k/n<0.5: P(X>=2); X~Hypergeom(n, k, 3 draws); tie -> NaN",
+    "flip_share": "sum(p_flip) / number of items with a defined p_flip (ties and n<3 excluded)",
+    "p_stumped3": "P(X<=1): a 3-run eval calls the item stumped (majority wrong)"
+  },
+  "n_runs_mode": 1,
+  "wilson_upper_0_of_3": 0.5614970356393196,
+  "headline": "No items with at least 3 counted runs; flip audit not computed.",
+  "overall": {
+    "n_items": 72,
+    "n_tasks": 24,
+    "n_scored": 0,
+    "n_ties": 0,
+    "n_insufficient": 68,
+    "n_no_data": 4,
+    "expected_flips": 0.0,
+    "flip_share": null,
+    "n_at_risk": 0,
+    "label_counts": {
+      "HARD": 0,
+      "UNSTABLE": 68,
+      "EASY": 0,
+      "NO_DATA": 4
+    },
+    "unstable_share": 1.0,
+    "hard_share": 0.0,
+    "easy_share": 0.0,
+    "n_majority_fail": 46,
+    "expected_3run_stumped": 0.0,
+    "expected_3run_stumped_by_label": {
+      "HARD": 0.0,
+      "UNSTABLE": 0.0,
+      "EASY": 0.0
+    },
+    "expected_3run_stumped_not_hard": 0.0,
+    "share_3run_stumped_not_hard": null,
+    "first3": {
+      "n_items": 0,
+      "n_decided": 0,
+      "flips": 0,
+      "flip_share": null,
+      "stumped": 0,
+      "stumped_by_label": {
+        "HARD": 0,
+        "UNSTABLE": 0,
+        "EASY": 0
+      },
+      "stumped_not_hard": 0
+    }
+  },
+  "by_model": {
+    "gemini-3.5-flash-lite": {
+      "n_items": 24,
+      "n_tasks": 24,
+      "n_scored": 0,
+      "n_ties": 0,
+      "n_insufficient": 24,
+      "n_no_data": 0,
+      "expected_flips": 0.0,
+      "flip_share": null,
+      "n_at_risk": 0,
+      "label_counts": {
+        "HARD": 0,
+        "UNSTABLE": 24,
+        "EASY": 0,
+        "NO_DATA": 0
+      },
+      "unstable_share": 1.0,
+      "hard_share": 0.0,
+      "easy_share": 0.0,
+      "n_majority_fail": 15,
+      "expected_3run_stumped": 0.0,
+      "expected_3run_stumped_by_label": {
+        "HARD": 0.0,
+        "UNSTABLE": 0.0,
+        "EASY": 0.0
+      },
+      "expected_3run_stumped_not_hard": 0.0,
+      "share_3run_stumped_not_hard": null,
+      "first3": {
+        "n_items": 0,
+        "n_decided": 0,
+        "flips": 0,
+        "flip_share": null,
+        "stumped": 0,
+        "stumped_by_label": {
+          "HARD": 0,
+          "UNSTABLE": 0,
+          "EASY": 0
+        },
+        "stumped_not_hard": 0
+      }
+    },
+    "groq-qwen3.8-27b": {
+      "n_items": 24,
+      "n_tasks": 24,
+      "n_scored": 0,
+      "n_ties": 0,
+      "n_insufficient": 20,
+      "n_no_data": 4,
+      "expected_flips": 0.0,
+      "flip_share": null,
+      "n_at_risk": 0,
+      "label_counts": {
+        "HARD": 0,
+        "UNSTABLE": 20,
+        "EASY": 0,
+        "NO_DATA": 4
+      },
+      "unstable_share": 1.0,
+      "hard_share": 0.0,
+      "easy_share": 0.0,
+      "n_majority_fail": 14,
+      "expected_3run_stumped": 0.0,
+      "expected_3run_stumped_by_label": {
+        "HARD": 0.0,
+        "UNSTABLE": 0.0,
+        "EASY": 0.0
+      },
+      "expected_3run_stumped_not_hard": 0.0,
+      "share_3run_stumped_not_hard": null,
+      "first3": {
+        "n_items": 0,
+        "n_decided": 0,
+        "flips": 0,
+        "flip_share": null,
+        "stumped": 0,
+        "stumped_by_label": {
+          "HARD": 0,
+          "UNSTABLE": 0,
+          "EASY": 0
+        },
+        "stumped_not_hard": 0
+      }
+    },
+    "nemotron-3.5-super-vl": {
+      "n_items": 24,
+      "n_tasks": 24,
+      "n_scored": 0,
+      "n_ties": 0,
+      "n_insufficient": 24,
+      "n_no_data": 0,
+      "expected_flips": 0.0,
+      "flip_share": null,
+      "n_at_risk": 0,
+      "label_counts": {
+        "HARD": 0,
+        "UNSTABLE": 24,
+        "EASY": 0,
+        "NO_DATA": 0
+      },
+      "unstable_share": 1.0,
+      "hard_share": 0.0,
+      "easy_share": 0.0,
+      "n_majority_fail": 17,
+      "expected_3run_stumped": 0.0,
+      "expected_3run_stumped_by_label": {
+        "HARD": 0.0,
+        "UNSTABLE": 0.0,
+        "EASY": 0.0
+      },
+      "expected_3run_stumped_not_hard": 0.0,
+      "share_3run_stumped_not_hard": null,
+      "first3": {
+        "n_items": 0,
+        "n_decided": 0,
+        "flips": 0,
+        "flip_share": null,
+        "stumped": 0,
+        "stumped_by_label": {
+          "HARD": 0,
+          "UNSTABLE": 0,
+          "EASY": 0
+        },
+        "stumped_not_hard": 0
+      }
+    }
+  },
+  "by_family": {
+    "F1": {
+      "n_items": 9,
+      "n_tasks": 3,
+      "n_scored": 0,
+      "n_ties": 0,
+      "n_insufficient": 9,
+      "n_no_data": 0,
+      "expected_flips": 0.0,
+      "flip_share": null,
+      "n_at_risk": 0,
+      "label_counts": {
+        "HARD": 0,
+        "UNSTABLE": 9,
+        "EASY": 0,
+        "NO_DATA": 0
+      },
+      "unstable_share": 1.0,
+      "hard_share": 0.0,
+      "easy_share": 0.0,
+      "n_majority_fail": 7,
+      "expected_3run_stumped": 0.0,
+      "expected_3run_stumped_by_label": {
+        "HARD": 0.0,
+        "UNSTABLE": 0.0,
+        "EASY": 0.0
+      },
+      "expected_3run_stumped_not_hard": 0.0,
+      "share_3run_stumped_not_hard": null,
+      "first3": {
+        "n_items": 0,
+        "n_decided": 0,
+        "flips": 0,
+        "flip_share": null,
+        "stumped": 0,
+        "stumped_by_label": {
+          "HARD": 0,
+          "UNSTABLE": 0,
+          "EASY": 0
+        },
+        "stumped_not_hard": 0
+      }
+    },
+    "F2": {
+      "n_items": 9,
+      "n_tasks": 3,
+      "n_scored": 0,
+      "n_ties": 0,
+      "n_insufficient": 9,
+      "n_no_data": 0,
+      "expected_flips": 0.0,
+      "flip_share": null,
+      "n_at_risk": 0,
+      "label_counts": {
+        "HARD": 0,
+        "UNSTABLE": 9,
+        "EASY": 0,
+        "NO_DATA": 0
+      },
+      "unstable_share": 1.0,
+      "hard_share": 0.0,
+      "easy_share": 0.0,
+      "n_majority_fail": 7,
+      "expected_3run_stumped": 0.0,
+      "expected_3run_stumped_by_label": {
+        "HARD": 0.0,
+        "UNSTABLE": 0.0,
+        "EASY": 0.0
+      },
+      "expected_3run_stumped_not_hard": 0.0,
+      "share_3run_stumped_not_hard": null,
+      "first3": {
+        "n_items": 0,
+        "n_decided": 0,
+        "flips": 0,
+        "flip_share": null,
+        "stumped": 0,
+        "stumped_by_label": {
+          "HARD": 0,
+          "UNSTABLE": 0,
+          "EASY": 0
+        },
+        "stumped_not_hard": 0
+      }
+    },
+    "F3": {
+      "n_items": 9,
+      "n_tasks": 3,
+      "n_scored": 0,
+      "n_ties": 0,
+      "n_insufficient": 8,
+      "n_no_data": 1,
+      "expected_flips": 0.0,
+      "flip_share": null,
+      "n_at_risk": 0,
+      "label_counts": {
+        "HARD": 0,
+        "UNSTABLE": 8,
+        "EASY": 0,
+        "NO_DATA": 1
+      },
+      "unstable_share": 1.0,
+      "hard_share": 0.0,
+      "easy_share": 0.0,
+      "n_majority_fail": 5,
+      "expected_3run_stumped": 0.0,
+      "expected_3run_stumped_by_label": {
+        "HARD": 0.0,
+        "UNSTABLE": 0.0,
+        "EASY": 0.0
+      },
+      "expected_3run_stumped_not_hard": 0.0,
+      "share_3run_stumped_not_hard": null,
+      "first3": {
+        "n_items": 0,
+        "n_decided": 0,
+        "flips": 0,
+        "flip_share": null,
+        "stumped": 0,
+        "stumped_by_label": {
+          "HARD": 0,
+          "UNSTABLE": 0,
+          "EASY": 0
+        },
+        "stumped_not_hard": 0
+      }
+    },
+    "F4": {
+      "n_items": 9,
+      "n_tasks": 3,
+      "n_scored": 0,
+      "n_ties": 0,
+      "n_insufficient": 9,
+      "n_no_data": 0,
+      "expected_flips": 0.0,
+      "flip_share": null,
+      "n_at_risk": 0,
+      "label_counts": {
+        "HARD": 0,
+        "UNSTABLE": 9,
+        "EASY": 0,
+        "NO_DATA": 0
+      },
+      "unstable_share": 1.0,
+      "hard_share": 0.0,
+      "easy_share": 0.0,
+      "n_majority_fail": 8,
+      "expected_3run_stumped": 0.0,
+      "expected_3run_stumped_by_label": {
+        "HARD": 0.0,
+        "UNSTABLE": 0.0,
+        "EASY": 0.0
+      },
+      "expected_3run_stumped_not_hard": 0.0,
+      "share_3run_stumped_not_hard": null,
+      "first3": {
+        "n_items": 0,
+        "n_decided": 0,
+        "flips": 0,
+        "flip_share": null,
+        "stumped": 0,
+        "stumped_by_label": {
+          "HARD": 0,
+          "UNSTABLE": 0,
+          "EASY": 0
+        },
+        "stumped_not_hard": 0
+      }
+    },
+    "F5": {
+      "n_items": 9,
+      "n_tasks": 3,
+      "n_scored": 0,
+      "n_ties": 0,
+      "n_insufficient": 8,
+      "n_no_data": 1,
+      "expected_flips": 0.0,
+      "flip_share": null,
+      "n_at_risk": 0,
+      "label_counts": {
+        "HARD": 0,
+        "UNSTABLE": 8,
+        "EASY": 0,
+        "NO_DATA": 1
+      },
+      "unstable_share": 1.0,
+      "hard_share": 0.0,
+      "easy_share": 0.0,
+      "n_majority_fail": 2,
+      "expected_3run_stumped": 0.0,
+      "expected_3run_stumped_by_label": {
+        "HARD": 0.0,
+        "UNSTABLE": 0.0,
+        "EASY": 0.0
+      },
+      "expected_3run_stumped_not_hard": 0.0,
+      "share_3run_stumped_not_hard": null,
+      "first3": {
+        "n_items": 0,
+        "n_decided": 0,
+        "flips": 0,
+        "flip_share": null,
+        "stumped": 0,
+        "stumped_by_label": {
+          "HARD": 0,
+          "UNSTABLE": 0,
+          "EASY": 0
+        },
+        "stumped_not_hard": 0
+      }
+    },
+    "F6": {
+      "n_items": 9,
+      "n_tasks": 3,
+      "n_scored": 0,
+      "n_ties": 0,
+      "n_insufficient": 9,
+      "n_no_data": 0,
+      "expected_flips": 0.0,
+      "flip_share": null,
+      "n_at_risk": 0,
+      "label_counts": {
+        "HARD": 0,
+        "UNSTABLE": 9,
+        "EASY": 0,
+        "NO_DATA": 0
+      },
+      "unstable_share": 1.0,
+      "hard_share": 0.0,
+      "easy_share": 0.0,
+      "n_majority_fail": 8,
+      "expected_3run_stumped": 0.0,
+      "expected_3run_stumped_by_label": {
+        "HARD": 0.0,
+        "UNSTABLE": 0.0,
+        "EASY": 0.0
+      },
+      "expected_3run_stumped_not_hard": 0.0,
+      "share_3run_stumped_not_hard": null,
+      "first3": {
+        "n_items": 0,
+        "n_decided": 0,
+        "flips": 0,
+        "flip_share": null,
+        "stumped": 0,
+        "stumped_by_label": {
+          "HARD": 0,
+          "UNSTABLE": 0,
+          "EASY": 0
+        },
+        "stumped_not_hard": 0
+      }
+    },
+    "F7": {
+      "n_items": 9,
+      "n_tasks": 3,
+      "n_scored": 0,
+      "n_ties": 0,
+      "n_insufficient": 8,
+      "n_no_data": 1,
+      "expected_flips": 0.0,
+      "flip_share": null,
+      "n_at_risk": 0,
+      "label_counts": {
+        "HARD": 0,
+        "UNSTABLE": 8,
+        "EASY": 0,
+        "NO_DATA": 1
+      },
+      "unstable_share": 1.0,
+      "hard_share": 0.0,
+      "easy_share": 0.0,
+      "n_majority_fail": 2,
+      "expected_3run_stumped": 0.0,
+      "expected_3run_stumped_by_label": {
+        "HARD": 0.0,
+        "UNSTABLE": 0.0,
+        "EASY": 0.0
+      },
+      "expected_3run_stumped_not_hard": 0.0,
+      "share_3run_stumped_not_hard": null,
+      "first3": {
+        "n_items": 0,
+        "n_decided": 0,
+        "flips": 0,
+        "flip_share": null,
+        "stumped": 0,
+        "stumped_by_label": {
+          "HARD": 0,
+          "UNSTABLE": 0,
+          "EASY": 0
+        },
+        "stumped_not_hard": 0
+      }
+    },
+    "F8": {
+      "n_items": 9,
+      "n_tasks": 3,
+      "n_scored": 0,
+      "n_ties": 0,
+      "n_insufficient": 8,
+      "n_no_data": 1,
+      "expected_flips": 0.0,
+      "flip_share": null,
+      "n_at_risk": 0,
+      "label_counts": {
+        "HARD": 0,
+        "UNSTABLE": 8,
+        "EASY": 0,
+        "NO_DATA": 1
+      },
+      "unstable_share": 1.0,
+      "hard_share": 0.0,
+      "easy_share": 0.0,
+      "n_majority_fail": 7,
+      "expected_3run_stumped": 0.0,
+      "expected_3run_stumped_by_label": {
+        "HARD": 0.0,
+        "UNSTABLE": 0.0,
+        "EASY": 0.0
+      },
+      "expected_3run_stumped_not_hard": 0.0,
+      "share_3run_stumped_not_hard": null,
+      "first3": {
+        "n_items": 0,
+        "n_decided": 0,
+        "flips": 0,
+        "flip_share": null,
+        "stumped": 0,
+        "stumped_by_label": {
+          "HARD": 0,
+          "UNSTABLE": 0,
+          "EASY": 0
+        },
+        "stumped_not_hard": 0
+      }
+    }
+  },
+  "reference_curve": [
+    {
+      "k": 0,
+      "n": 1,
+      "lo": 0.0,
+      "hi": 0.7934506882081973,
+      "label": "UNSTABLE",
+      "p_flip3": null,
+      "p_stumped3": null
+    },
+    {
+      "k": 1,
+      "n": 1,
+      "lo": 0.2065493117918027,
+      "hi": 1.0,
+      "label": "UNSTABLE",
+      "p_flip3": null,
+      "p_stumped3": null
+    }
+  ]
+}

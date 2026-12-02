@@ -1,0 +1,83 @@
+{
+  "by_family": {
+    "F1": {
+      "generated": 3,
+      "passed_all": 3,
+      "passed_v1": 3,
+      "passed_v2": 3,
+      "passed_v3": 3,
+      "pre_validation_rejects": 0,
+      "reasons": {}
+    },
+    "F2": {
+      "generated": 3,
+      "passed_all": 3,
+      "passed_v1": 3,
+      "passed_v2": 3,
+      "passed_v3": 3,
+      "pre_validation_rejects": 0,
+      "reasons": {}
+    },
+    "F3": {
+      "generated": 3,
+      "passed_all": 3,
+      "passed_v1": 3,
+      "passed_v2": 3,
+      "passed_v3": 3,
+      "pre_validation_rejects": 0,
+      "reasons": {}
+    },
+    "F4": {
+      "generated": 3,
+      "passed_all": 3,
+      "passed_v1": 3,
+      "passed_v2": 3,
+      "passed_v3": 3,
+      "pre_validation_rejects": 0,
+      "reasons": {}
+    },
+    "F5": {
+      "generated": 3,
+      "passed_all": 3,
+      "passed_v1": 3,
+      "passed_v2": 3,
+      "passed_v3": 3,
+      "pre_validation_rejects": 0,
+      "reasons": {}
+    },
+    "F6": {
+      "generated": 3,
+      "passed_all": 3,
+      "passed_v1": 3,
+      "passed_v2": 3,
+      "passed_v3": 3,
+      "pre_validation_rejects": 0,
+      "reasons": {}
+    },
+    "F7": {
+      "generated": 3,
+      "passed_all": 3,
+      "passed_v1": 3,
+      "passed_v2": 3,
+      "passed_v3": 3,
+      "pre_validation_rejects": 0,
+      "reasons": {}
+    },
+    "F8": {
+      "generated": 3,
+      "passed_all": 3,
+      "passed_v1": 3,
+      "passed_v2": 3,
+      "passed_v3": 3,
+      "pre_validation_rejects": 0,
+      "reasons": {}
+    }
+  },
+  "generated": 24,
+  "passed_all": 24,
+  "passed_v1": 24,
+  "passed_v2": 24,
+  "passed_v3": 24,
+  "pre_validation_rejects": 0,
+  "reasons": {}
+}

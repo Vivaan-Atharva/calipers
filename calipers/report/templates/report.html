@@ -1,0 +1,392 @@
+{% extends "base.html" %}
+{% macro legend_labels() %}
+<ul class="legend" aria-label="Certificate labels">
+  <li><span class="sw mk-hard"></span>HARD: Wilson upper bound below 50%</li>
+  <li><span class="sw mk-unstable"></span>UNSTABLE: interval contains 50%</li>
+  <li><span class="sw mk-easy"></span>EASY: Wilson lower bound above 50%</li>
+</ul>
+{% endmacro %}
+{% block body %}
+<header class="top">
+  <div class="kicker">Innodata AI Hackathon 2026 · Track 2: Visual Problem &amp; Model Evaluation</div>
+  <h1>{{ title }}</h1>
+  <p class="sub">Synthetic ECG rhythm strips with answers computed by code, checked three ways, and asked to
+  free vision-language models {{ n_runs }} times per task.</p>
+  {% if pilot %}
+  <p class="lede"><strong>Pilot run:</strong> each (task, model) was answered {{ n_runs }} time{{ "s" if n_runs != 1 }}.
+  This report shows accuracy and failure types. Certifying items as HARD, EASY or UNSTABLE needs at least
+  {{ min_cert_runs }} runs per item (Calipers uses 10), so the certificate and flip audit are omitted here.
+  Overall accuracy: {% for a in overall_acc %}{{ a.model }} <strong>{{ a.acc }}</strong>{{ "; " if not loop.last }}{% endfor %}.</p>
+  {% else %}
+  <p class="lede">Across {{ n_items }} (task, model) items, <strong>{{ flip_pct }}</strong> would get a different
+  pass/fail verdict from a 3-run evaluation than from all {{ n_runs }} runs, and {{ unstable_pct }} are certified
+  UNSTABLE: the model gets them right sometimes and wrong at other times.</p>
+  {% endif %}
+</header>
+
+<section id="headline">
+  <h2>Headline numbers</h2>
+  <div class="kpis">
+    {% for t in headline.tiles %}
+    <div class="tile"><div class="l">{{ t.l }}</div><div class="v">{{ t.v }}</div><div class="s">{{ t.s }}</div></div>
+    {% endfor %}
+  </div>
+  <details>
+    <summary>Calls per model</summary>
+    <div class="scroll"><table>
+      <thead><tr><th>Model</th><th class="n">Calls</th><th class="n">ok</th><th class="n">truncated</th>
+        <th class="n">unparsed</th><th class="n">error</th>{% if headline.has_cost %}<th class="n">Cost</th>{% endif %}</tr></thead>
+      <tbody>
+      {% for c in headline.calls %}
+        <tr><td class="m">{{ c.model }}</td><td class="n">{{ c.calls }}</td><td class="n">{{ c.ok }}</td>
+          <td class="n">{{ c.truncated }}</td><td class="n">{{ c.unparsed }}</td><td class="n">{{ c.error }}</td>
+          {% if headline.has_cost %}<td class="n">{{ c.cost or "–" }}</td>{% endif %}</tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    <p class="note">Truncated and unparsed replies count as wrong. Error rows (the API never returned an answer)
+    are left out of n.{% if headline.total_cost %} Total API cost: {{ headline.total_cost }}.{% endif %}</p>
+  </details>
+</section>
+
+<section id="funnel">
+  <h2>Verification funnel</h2>
+  {% if funnel.available %}
+  <p class="lead">A task ships only if all three checks pass: NeuroKit2 re-delineation of the signal (V1), the
+  trace read back from the image pixels (V2) and OCR of the printed speed and gain (V3).
+  {{ funnel.n_rejected }} generated tasks were rejected.</p>
+  <figure>{{ funnel.svg }}</figure>
+  {% if funnel.reasons_svg %}
+  <h3>Rejection reasons</h3>
+  <figure>{{ funnel.reasons_svg }}</figure>
+  {% endif %}
+  {% if funnel.by_family %}
+  <details>
+    <summary>Funnel by question family</summary>
+    <div class="scroll"><table>
+      <thead><tr><th>Family</th><th class="n">Generated</th><th class="n">V1</th><th class="n">V2</th>
+        <th class="n">V3</th><th class="n">All three</th><th class="n">Pass rate</th></tr></thead>
+      <tbody>
+      {% for r in funnel.by_family %}
+        <tr><td>{{ r.family }}</td><td class="n">{{ r.generated }}</td><td class="n">{{ r.v1 }}</td>
+          <td class="n">{{ r.v2 }}</td><td class="n">{{ r.v3 }}</td><td class="n">{{ r.all }}</td>
+          <td class="n">{{ r.rate }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+  </details>
+  {% endif %}
+  {% else %}
+  <p class="note">funnel.json not found in the results folder; funnel not shown.</p>
+  {% endif %}
+</section>
+
+<section id="accuracy">
+  <h2>Accuracy by model and question family</h2>
+  <p class="lead">Mean accuracy over tasks (each task weighs the same), with a 95% Wilson interval that counts
+  each task once, not each run, because runs of the same task are not independent.</p>
+  <div class="scroll">
+  <table class="heat">
+    <thead><tr><th class="rowh">Model</th>
+      {% for f in heat.families %}<th>{{ f.id }}<br><span class="note">{{ f.name }}</span></th>{% endfor %}
+      <th>All<br><span class="note">families</span></th></tr></thead>
+    <tbody>
+    {% for r in heat.rows %}
+      <tr><th class="rowh m" scope="row">{{ r.model }}</th>
+      {% for c in r.cells %}
+        <td class="c {{ c.cls }}{% if c.all %} all{% endif %}" title="{{ c.tip }}"><span class="v">{{ c.v }}</span><span class="ci">{{ c.ci }}</span></td>
+      {% endfor %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <div class="scale" aria-label="Colour scale">
+    <span class="cap">Accuracy</span>
+    {% for b in heat.bins %}<span class="b h{{ loop.index0 }}" title="{{ b }}"></span>{% endfor %}
+    <span class="cap">0% → 100%, in 20-point steps</span>
+  </div>
+</section>
+
+{% if not pilot %}
+<section id="certificate">
+  <h2>Reliability certificate</h2>
+  <p class="lead">Each (task, model) item was answered n times. The label comes from the 95% Wilson interval on
+  its accuracy: HARD means the model reliably fails it, EASY means it reliably passes, and UNSTABLE means
+  re-running the same question can go either way.</p>
+  {{ legend_labels() }}
+  <figure>{{ cert.svg }}</figure>
+  <details>
+    <summary>Table view, with answer agreement</summary>
+    <div class="scroll"><table>
+      <thead><tr><th>Model</th><th class="n">HARD</th><th class="n">UNSTABLE</th><th class="n">EASY</th>
+        <th class="n">No data</th><th class="n">Mean agreement</th><th class="n">All runs agree</th>
+        <th class="n">Wrong-answer consistency</th></tr></thead>
+      <tbody>
+      {% for r in cert.table %}
+        <tr><td class="m">{{ r.model }}</td><td class="n">{{ r.hard }} ({{ r.hard_p }})</td>
+          <td class="n">{{ r.unstable }} ({{ r.unstable_p }})</td><td class="n">{{ r.easy }} ({{ r.easy_p }})</td>
+          <td class="n">{{ r.no_data }}</td><td class="n">{{ r.agree }}</td><td class="n">{{ r.full }}</td>
+          <td class="n">{{ r.wrong }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    <p class="note">Agreement: share of an item's runs that give the modal answer (numeric answers within half
+    the question's tolerance of it). Wrong-answer consistency: among wrong runs with a readable answer, the share
+    giving the most common wrong answer. High values mean a systematic misreading, low values mean scatter.</p>
+  </details>
+</section>
+
+<section id="flip-audit">
+  <h2>3-run flip audit</h2>
+  <div class="hero">
+    <div class="v">{{ flip.hero }}</div>
+    <div class="t">of items a 3-run eval would label differently: its majority verdict (pass or fail) disagrees
+    with the {{ flip.n }}-run majority.</div>
+  </div>
+  <p class="lead">Exact, with no extra API calls. For each item, take the {{ flip.n }} runs already made and ask
+  how likely a random 3 of them would give a different majority. The expected number of flips is
+  {{ flip.expected }} over {{ flip.n_scored }} items. {{ flip.ties }} items are ties
+  ({{ flip.n }}-run accuracy exactly 50%) and are left out{% if flip.insufficient %}, as are
+  {{ flip.insufficient }} items with fewer than 3 counted runs{% endif %}.</p>
+  <div class="kpis">
+    {% for t in flip.tiles %}
+    <div class="tile"><div class="l">{{ t.l }}</div><div class="v">{{ t.v }}</div><div class="s">{{ t.s }}</div></div>
+    {% endfor %}
+  </div>
+  <h3>Expected flip share per model</h3>
+  <figure>{{ flip.svg }}</figure>
+  <h3>Where flips come from</h3>
+  <p class="note">The flip probability for each possible number of correct runs. The band under the axis shows
+  the certificate label for that count. At n = 10, only UNSTABLE counts can flip.</p>
+  {{ legend_labels() }}
+  <figure>{{ flip.curve_svg }}</figure>
+  <details>
+    <summary>Table view</summary>
+    <div class="scroll"><table>
+      <thead><tr><th>Model</th><th class="n">Items</th><th class="n">Ties</th><th class="n">Expected flips</th>
+        <th class="n">Flip share</th><th class="n">Observed, first 3 runs</th>
+        <th class="n">Expected 3-run &ldquo;stumped&rdquo;</th><th class="n">of which not HARD</th></tr></thead>
+      <tbody>
+      {% for r in flip.table %}
+        <tr><td class="m">{{ r.model }}</td><td class="n">{{ r.items }}</td><td class="n">{{ r.ties }}</td>
+          <td class="n">{{ r.exp }}</td><td class="n">{{ r.share }}</td><td class="n">{{ r.obs }}</td>
+          <td class="n">{{ r.stumped }}</td><td class="n">{{ r.not_hard }} ({{ r.not_hard_p }})</td></tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    <p class="note">&ldquo;Stumped&rdquo; is the 3-run rule's fail verdict: 2 or more of 3 runs wrong.</p>
+  </details>
+</section>
+
+{% endif %}
+
+<section id="calibration-trap">
+  <h2>Calibration trap (F8)</h2>
+  {% if trap.available %}
+  <p class="lead">F8 strips are printed at 50 mm/s or at 5 or 20 mm/mV, and the change appears only on the strip,
+  never in the question. A model that assumes the standard 25 mm/s and 10 mm/mV gives the naive answer.
+  {{ trap.n_tasks }} F8 tasks.</p>
+  {% if trap.note %}<p class="note">{{ trap.note }}</p>{% endif %}
+  {% if trap.has_naive %}<figure>{{ trap.svg }}</figure>{% endif %}
+  <details{% if not trap.has_naive %} open{% endif %}>
+    <summary>Table view</summary>
+    <div class="scroll"><table>
+      <thead><tr><th>Model</th><th class="n">F8 runs</th><th class="n">Correct</th><th class="n">Naive answer</th>
+        <th class="n">Other wrong</th></tr></thead>
+      <tbody>
+      {% for r in trap.table %}
+        <tr><td class="m">{{ r.model }}</td><td class="n">{{ r.runs }}</td><td class="n">{{ r.correct }}</td>
+          <td class="n">{{ r.naive }}</td><td class="n">{{ r.other }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    <p class="note">A run gives the naive answer if it is wrong and within the question's tolerance of
+    naive_answer. Shares are over counted runs.</p>
+  </details>
+  {% else %}
+  <p class="note">{{ trap.note }}</p>
+  {% endif %}
+</section>
+
+<section id="text-only">
+  <h2>Does the image matter?</h2>
+  {% if text_only.available %}
+  <p class="lead">The same questions asked without the image. If a model scores well without seeing the strip,
+  the question leaks its answer. Both accuracies use the same tasks.</p>
+  <ul class="legend">
+    <li><span class="sw dot mk-accent"></span>with the image</li>
+    <li><span class="sw dot mk-muted"></span>text only</li>
+  </ul>
+  <figure>{{ text_only.svg }}</figure>
+  <details>
+    <summary>Table view, by model and by family</summary>
+    <div class="scroll"><table>
+      <thead><tr><th>Model</th><th class="n">Tasks</th><th class="n">Text only</th><th class="n">95% CI</th>
+        <th class="n">With image</th><th class="n">95% CI</th><th class="n">Difference</th></tr></thead>
+      <tbody>
+      {% for r in text_only.table %}
+        <tr><td class="m">{{ r.model }}</td><td class="n">{{ r.tasks }}</td><td class="n">{{ r.text }}</td>
+          <td class="n">{{ r.text_ci }}</td><td class="n">{{ r.image }}</td><td class="n">{{ r.image_ci }}</td>
+          <td class="n">{{ r.gap }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    <div class="scroll"><table>
+      <thead><tr><th>Family</th><th class="n">Tasks</th><th class="n">Text only</th><th class="n">95% CI</th>
+        <th class="n">With image</th><th class="n">95% CI</th><th class="n">Chance</th></tr></thead>
+      <tbody>
+      {% for r in text_only.families %}
+        <tr><td>{{ r.family }}</td><td class="n">{{ r.tasks }}</td><td class="n">{{ r.text }}</td>
+          <td class="n">{{ r.text_ci }}</td><td class="n">{{ r.image }}</td><td class="n">{{ r.image_ci }}</td>
+          <td class="n">{{ r.chance }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+  </details>
+  {% else %}
+  <p class="note">No text-only baseline was supplied, so this comparison is not shown.</p>
+  {% endif %}
+</section>
+
+<section id="humans">
+  <h2>Human baseline</h2>
+  {% if human.available %}
+  <p class="lead">{{ human.raters }} raters measured {{ human.n_tasks }} of the tasks by hand. Model accuracy in
+  each row uses the same tasks.</p>
+  <div class="scroll"><table>
+    <thead><tr><th></th>{% for c in human.cols %}<th class="n">{{ c.id }}<br><span class="note">{{ c.name }}</span></th>{% endfor %}</tr></thead>
+    <tbody>
+      <tr><td class="note">Tasks rated</td>{% for c in human.cols %}<td class="n note">{{ c.tasks }}</td>{% endfor %}</tr>
+      <tr class="total"><td>Humans</td>{% for c in human.human %}<td class="n" title="{{ c.tip }}">{{ c.v }}<br><span class="note">{{ c.ci }}</span></td>{% endfor %}</tr>
+    {% for r in human.rows %}
+      <tr><td class="m">{{ r.model }}</td>{% for c in r.cells %}<td class="n" title="{{ c.tip }}">{{ c.v }}<br><span class="note">{{ c.ci }}</span></td>{% endfor %}</tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}
+  <p class="note">No human baseline was supplied, so this comparison is not shown.</p>
+  {% endif %}
+</section>
+
+<section id="failures">
+  <h2>Why models fail</h2>
+  {% if failures.available %}
+  <p class="lead">Every wrong run is tested against specific mistakes, in a fixed order: the answer that mistake
+  would produce is recomputed and compared with the model's answer within the question's tolerance. The first
+  match wins. A match is evidence, not proof.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>What the model did</th>{% for m in failures.models %}<th class="n">{{ m }}</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for r in failures.rows %}
+      <tr><td><strong>{{ r.cat | replace("_", " ") }}</strong><br><span class="note">{{ r.desc }}</span><br>
+        <span class="ex">e.g. {{ r.example }}</span></td>
+        {% for c in r.cells %}<td class="n">{{ c.n if c.n else "–" }}{% if c.n %}<br><span class="note">{{ c.share }}</span>{% endif %}</td>{% endfor %}</tr>
+    {% endfor %}
+      <tr><td><strong>wrong runs</strong></td>{% for t in failures.totals %}<td class="n">{{ t }}</td>{% endfor %}</tr>
+    </tbody>
+  </table></div>
+  <p class="note">Shares are of each model's wrong runs (unparsed included). Full per-run list:
+  <span class="mono">failures.csv</span> from <span class="mono">calipers certify</span>.</p>
+  {% if failures.tracking %}
+  <h3>Does the answer follow the strip?</h3>
+  <p class="note">For each numeric question type: the rank correlation (Spearman ρ) between the model's answer and the
+  true answer over all runs, and the model's most common answer with how often it gives it. A model that measures
+  has ρ near 1. A model that recites a default has ρ near 0 and one answer most of the time. Rows marked ⚑ are
+  ρ below 0.3 or one answer in at least half the runs.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Question</th>{% for m in failures.models %}<th>{{ m }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for t in failures.tracking %}
+      <tr><td>{{ t.family }}</td>{% for c in t.cells %}<td>{% if c %}ρ = {{ c.rho }}{% if c.flat %} ⚑{% endif %}<br>
+        <span class="note">{{ c.modal }}</span>{% else %}–{% endif %}</td>{% endfor %}</tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% endif %}
+  {% else %}
+  <p class="note">No wrong runs to classify.</p>
+  {% endif %}
+</section>
+
+{% if dial.available %}
+<section id="dial">
+  <h2>Difficulty dial</h2>
+  <p class="lead">The same strips are rebuilt with one knob moved from easy to hard, and nothing else changed.
+  Each task still has a code-computed answer and passes all three checks. The curve is a logistic fit with a
+  bootstrap band over strips; dots are measured accuracy at each level with Wilson 95% intervals. The fit
+  gives the knob value at which a model drops to a target accuracy, so the factory can produce verified tasks
+  at a chosen difficulty for a chosen model.</p>
+  {% for pnl in dial.panels %}
+  <h3>{{ pnl.knob[:1] | upper }}{{ pnl.knob[1:] }} <span class="note">· {{ pnl.family }}</span></h3>
+  <p class="note">{{ pnl.description }}</p>
+  <ul class="legend">{% for l in pnl.legend %}<li><span class="sw dot s{{ l.k }}"></span>{{ l.model }}</li>{% endfor %}</ul>
+  <figure>{{ pnl.svg }}</figure>
+  <details>
+    <summary>Table view</summary>
+    <div class="scroll"><table>
+      <thead><tr><th>Model</th><th class="n">Strips</th><th class="n">Easiest</th><th class="n">Hardest</th>
+        <th>Trend</th><th>Knob for 50%</th><th>Knob for 30%</th></tr></thead>
+      <tbody>{% for r in pnl.rows %}
+        <tr><td class="m">{{ r.model }}</td><td class="n">{{ r.n }}</td><td class="n">{{ r.acc0 }}</td>
+          <td class="n">{{ r.acc1 }}</td><td>{{ r.trend }}</td><td>{{ r.t50 }}</td><td>{{ r.t30 }}</td></tr>
+      {% endfor %}</tbody>
+    </table></div>
+  </details>
+  {% endfor %}
+</section>
+{% endif %}
+
+<section id="gallery">
+  <h2>Examples</h2>
+  {% if pilot %}<p class="lead">A few tasks from this pilot, including a calibration trap, with each model's answer.</p>
+  {% else %}<p class="lead">Tasks picked from the certificate: the ones most often certified HARD, the most unstable, and
+  a calibration trap. Modal answer = the most common answer over the counted runs.</p>{% endif %}
+  <div class="gallery">
+  {% for c in gallery %}
+    <article class="card">
+      <div class="why">{{ c.family }} · <span class="mono">{{ c.task_id }}</span> · {{ c.why }}</div>
+      {% if c.src %}<img src="{{ c.src }}" alt="ECG strip for task {{ c.task_id }}">
+      {% else %}<div class="missing">Strip image not found{% if c.img_path %}: <span class="mono">{{ c.img_path }}</span>{% endif %}</div>{% endif %}
+      <p class="q">{{ c.question }}</p>
+      <div class="meta">Correct answer: <strong>{{ c.answer }}</strong>{% if c.naive %} · naive 25 mm/s / 10 mm/mV
+        answer: {{ c.naive }}{% endif %}{% if c.strip %} · strip printed at {{ c.strip }}{% endif %}</div>
+      <div class="scroll"><table>
+        <thead><tr><th>Model</th><th>{{ "Answer" if pilot else "Modal answer" }}</th>{% if not pilot %}<th class="n">Agreement</th>{% endif %}<th class="n">Correct</th>
+          {% if not pilot %}<th>Label</th><th class="n">3-run flip</th>{% endif %}</tr></thead>
+        <tbody>
+        {% for r in c.rows %}
+          <tr><td class="m">{{ r.model }}</td><td>{{ r.modal }}{% if r.note %} <span class="note">({{ r.note }})</span>{% endif %}</td>
+            {% if not pilot %}<td class="n">{{ r.agree }}</td>{% endif %}<td class="n">{{ r.kn }}</td>
+            {% if not pilot %}<td><span class="tag"><span class="sw {{ r.label_cls }}"></span>{{ r.label_name }}</span></td>
+            <td class="n">{{ r.flip }}</td>{% endif %}</tr>
+        {% endfor %}
+        </tbody>
+      </table></div>
+    </article>
+  {% else %}
+    <p class="note">No tasks to show.</p>
+  {% endfor %}
+  </div>
+</section>
+
+<section id="definitions">
+  <h2>Definitions</h2>
+  <dl class="defs">
+    <dt>Item</dt><dd>One (task, model) pair, answered n times with the same prompt and settings.</dd>
+    <dt>Run status</dt><dd>ok runs are scored. Truncated and unparsed runs count as wrong. Error runs (no reply)
+      are left out of n and reported separately.</dd>
+    <dt>Wilson interval</dt><dd>95% score interval for k correct of n, z = {{ "%.6f"|format(z) }}.</dd>
+    <dt>Label</dt><dd>HARD if the upper bound is below 0.5, EASY if the lower bound is above 0.5, otherwise
+      UNSTABLE. At n = 10 this means HARD for k ≤ 1 and EASY for k ≥ 9.</dd>
+    <dt>3-run flip</dt><dd>X ~ Hypergeometric(n, k, 3 draws). If k/n &gt; 0.5, P(flip) = P(X ≤ 1); if
+      k/n &lt; 0.5, P(flip) = P(X ≥ 2); ties are excluded.</dd>
+    <dt>Accuracy CI</dt><dd>Mean of per-task accuracy; Wilson interval with n = number of tasks.</dd>
+  </dl>
+</section>
+
+<footer>
+  <p>Reproducibility:
+  {% for h in hashes %}{{ h.name }} sha256 <span class="mono" title="{{ h.full }}">{{ h.short }}…</span>{% if not loop.last %} · {% endif %}{% endfor %}
+  {% if gen_versions %} · generator {{ gen_versions }}{% endif %}.</p>
+  <p>Calipers is an evaluation tool. Nothing in this report is a clinical claim.</p>
+</footer>
+{% endblock %}

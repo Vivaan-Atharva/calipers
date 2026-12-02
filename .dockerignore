@@ -1,0 +1,12 @@
+.env
+.env.*
+*.key
+.git
+**/__pycache__
+**/.pytest_cache
+candidates
+results
+demo_out
+*.zip
+demo_out
+demo_cache

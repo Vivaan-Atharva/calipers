@@ -1,0 +1,95 @@
+{
+  "by_family": {
+    "F1": {
+      "generated": 3,
+      "passed_all": 3,
+      "passed_v1": 3,
+      "passed_v2": 3,
+      "passed_v3": 3,
+      "pre_validation_rejects": 0,
+      "reasons": {}
+    },
+    "F2": {
+      "generated": 3,
+      "passed_all": 3,
+      "passed_v1": 3,
+      "passed_v2": 3,
+      "passed_v3": 3,
+      "pre_validation_rejects": 0,
+      "reasons": {}
+    },
+    "F3": {
+      "generated": 4,
+      "passed_all": 3,
+      "passed_v1": 3,
+      "passed_v2": 4,
+      "passed_v3": 4,
+      "pre_validation_rejects": 0,
+      "reasons": {
+        "v1_neurokit:disagree:qrs": 1
+      }
+    },
+    "F4": {
+      "generated": 5,
+      "passed_all": 3,
+      "passed_v1": 4,
+      "passed_v2": 4,
+      "passed_v3": 5,
+      "pre_validation_rejects": 0,
+      "reasons": {
+        "v1_neurokit:disagree:qtc": 1,
+        "v2_pixels:disagree:qtc": 1
+      }
+    },
+    "F5": {
+      "generated": 3,
+      "passed_all": 3,
+      "passed_v1": 3,
+      "passed_v2": 3,
+      "passed_v3": 3,
+      "pre_validation_rejects": 0,
+      "reasons": {}
+    },
+    "F6": {
+      "generated": 3,
+      "passed_all": 3,
+      "passed_v1": 3,
+      "passed_v2": 3,
+      "passed_v3": 3,
+      "pre_validation_rejects": 0,
+      "reasons": {}
+    },
+    "F7": {
+      "generated": 4,
+      "passed_all": 3,
+      "passed_v1": 4,
+      "passed_v2": 3,
+      "passed_v3": 4,
+      "pre_validation_rejects": 0,
+      "reasons": {
+        "v2_pixels:disagree:pvc": 1
+      }
+    },
+    "F8": {
+      "generated": 3,
+      "passed_all": 3,
+      "passed_v1": 3,
+      "passed_v2": 3,
+      "passed_v3": 3,
+      "pre_validation_rejects": 0,
+      "reasons": {}
+    }
+  },
+  "generated": 28,
+  "passed_all": 24,
+  "passed_v1": 26,
+  "passed_v2": 26,
+  "passed_v3": 28,
+  "pre_validation_rejects": 0,
+  "reasons": {
+    "v1_neurokit:disagree:qrs": 1,
+    "v1_neurokit:disagree:qtc": 1,
+    "v2_pixels:disagree:pvc": 1,
+    "v2_pixels:disagree:qtc": 1
+  }
+}

@@ -1,0 +1,15 @@
+.env
+.env.*
+__pycache__/
+.pytest_cache/
+*.egg-info/
+demo_out/
+results/*/raw/
+results/*/budget.json
+candidates/
+demo_out/
+demo_cache/
+.venv/
+results/budget*.json
+keys.sh
+human.html
