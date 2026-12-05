@@ -153,8 +153,8 @@ agree with the stored answers.
 ## Key findings / Why models fail
 
 Final set: 112 verified tasks (128 generated; 16 rejected by the checks). Gemini 3.5 Flash-Lite
-answered every task 10 times (1,120 runs). Groq Qwen 3.8 27B and Nemotron 3.5 VL answered once per
-task where their free quotas allowed. Gemini 3.8 Flash ran on the pilot only (20 requests a day).
+answered every task 10 times (1,120 runs). Groq Qwen 3.8 27B and Nemotron 3.5 VL answered every task once. Gemini 3.8 Flash (20 requests a day)
+answered the 28 PR and QRS tasks once.
 
 1. **The model reads big things and recites small ones.** It counts PVCs (big, obvious beats)
    correctly 96 % of the time. For the two small intervals it does not measure at all:
@@ -175,8 +175,19 @@ task where their free quotas allowed. Gemini 3.8 Flash ran on the pilot only (20
    items a 3-run evaluation would call "model fails", **35 % are not certified HARD**.
 5. **Heart rate uses a shortcut.** 39 wrong rate answers match the "300 ÷ big boxes" rule, which
    rounds to a whole box instead of measuring the R-R interval.
-6. **Other models show the same failure.** On the pilot, 8 of Groq Qwen's 10 wrong answers were
-   stock answers.
+6. **Other models show the same failure, including a thinking model.** On the final set, one run per task:
+
+   | Model | Accuracy | PR answered 160 ms | QRS answered 80 ms |
+   |---|---|---|---|
+   | Gemini 3.5 Flash-Lite (run 0 of 10) | 36 % (40/112) | 100 % | 86 % |
+   | Nemotron 3.5 Super VL | 33 % (37/112) | 50 % | 86 % |
+   | Qwen 3.8 27B via Groq | 29 % (32/112) | 69 % | 100 % |
+   | Gemini 3.8 Flash, thinking (PR and QRS tasks only) | 7/28 | 93 % (13/14) | 100 % (14/14) |
+
+   The accuracy intervals overlap (Wilson 95 %, about ±9 points), but every model falls back on the
+   textbook QRS and PR values, so the habit is not one small model's quirk. Truncated replies count as
+   wrong. Gemini 3.8 Flash is limited to 20 free requests a day and often returned HTTP 503, so it was
+   run only on the PR and QRS tasks (`tasks/final/tasks_pr_qrs.jsonl`, results in `results/final_g38`).
 
 Scope: synthetic single-lead strips; free-tier models; one model with 10 runs. These are findings
 about measurement from images, not clinical claims.

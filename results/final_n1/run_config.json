@@ -5,7 +5,7 @@
  "tasks_sha256": "a7958a7b8978e8f506bcc60d994280eedc91e97f7015d03f95290a91dfe47fe7",
  "n_tasks": 112,
  "n_runs": 1,
- "order": "breadth",
+ "order": "depth",
  "text_only": false,
  "limit": null,
  "run_idx_note": "run_idx enters only the cache key; the prompt is identical across runs and no randomness is added. Temperature-0 providers may return identical replies (see determinism).",
@@ -130,6 +130,106 @@
      "notes": [
       "truncated replies present: raise the output cap and re-run the model"
      ]
+    }
+   }
+  },
+  {
+   "started_utc": "2026-12-02T08:03:24.185317+00:00",
+   "finished_utc": "2026-12-02T08:55:26.237192+00:00",
+   "models": [
+    "nemotron-3.5-super-vl",
+    "groq-qwen3.8-27b"
+   ],
+   "summary": {
+    "nemotron-3.5-super-vl": {
+     "model": "nemotron-3.5-super-vl",
+     "planned": 112,
+     "cached": 100,
+     "called": 12,
+     "ok": 12,
+     "truncated": 1,
+     "errors": 0,
+     "attempts": 12,
+     "remaining": 0,
+     "stopped_reason": "",
+     "notes": [
+      "truncated replies present: raise the output cap and re-run the model"
+     ]
+    },
+    "groq-qwen3.8-27b": {
+     "model": "groq-qwen3.8-27b",
+     "planned": 112,
+     "cached": 45,
+     "called": 38,
+     "ok": 29,
+     "truncated": 8,
+     "errors": 9,
+     "attempts": 104,
+     "remaining": 38,
+     "stopped_reason": "daily budget exhausted for all key slots",
+     "notes": [
+      "truncated replies present: raise the output cap and re-run the model"
+     ]
+    }
+   }
+  },
+  {
+   "started_utc": "2026-12-03T21:27:18.623578+00:00",
+   "finished_utc": "2026-12-03T22:18:21.794861+00:00",
+   "models": [
+    "groq-qwen3.8-27b"
+   ],
+   "summary": {
+    "groq-qwen3.8-27b": {
+     "model": "groq-qwen3.8-27b",
+     "planned": 112,
+     "cached": 74,
+     "called": 38,
+     "ok": 33,
+     "truncated": 10,
+     "errors": 5,
+     "attempts": 103,
+     "remaining": 5,
+     "stopped_reason": "",
+     "notes": [
+      "truncated replies present: raise the output cap and re-run the model"
+     ]
+    }
+   }
+  },
+  {
+   "started_utc": "2026-12-04T11:27:38.094770+00:00",
+   "finished_utc": "2026-12-04T11:32:44.593004+00:00",
+   "models": [
+    "nemotron-3.5-super-vl",
+    "groq-qwen3.8-27b"
+   ],
+   "summary": {
+    "nemotron-3.5-super-vl": {
+     "model": "nemotron-3.5-super-vl",
+     "planned": 112,
+     "cached": 112,
+     "called": 0,
+     "ok": 0,
+     "truncated": 0,
+     "errors": 0,
+     "attempts": 0,
+     "remaining": 0,
+     "stopped_reason": "",
+     "notes": []
+    },
+    "groq-qwen3.8-27b": {
+     "model": "groq-qwen3.8-27b",
+     "planned": 112,
+     "cached": 107,
+     "called": 5,
+     "ok": 5,
+     "truncated": 0,
+     "errors": 0,
+     "attempts": 11,
+     "remaining": 0,
+     "stopped_reason": "",
+     "notes": []
     }
    }
   }

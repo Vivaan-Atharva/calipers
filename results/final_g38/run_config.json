@@ -1,0 +1,131 @@
+{
+ "eval_version": "0.1.0",
+ "prompt_version": "p1",
+ "tasks_jsonl": "tasks/final/tasks_pr_qrs.jsonl",
+ "tasks_sha256": "4a73d05c54d654806051e15210bc3d8c9212f884291c5e3ecc8e07727eb14822",
+ "n_tasks": 28,
+ "n_runs": 1,
+ "order": "depth",
+ "text_only": false,
+ "limit": null,
+ "run_idx_note": "run_idx enters only the cache key; the prompt is identical across runs and no randomness is added. Temperature-0 providers may return identical replies (see determinism).",
+ "models": {
+  "gemini-3.8-flash": {
+   "key": "g38",
+   "provider": "gemini",
+   "model_id": "gemini-3.8-flash",
+   "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+   "settings": {
+    "thinking_level": "high",
+    "max_output_tokens": 65536,
+    "media_resolution": "MEDIA_RESOLUTION_HIGH",
+    "temperature": "not sent (API default 1.0; Google recommends keeping it for Gemini 3)",
+    "api": "generateContent v1beta"
+   },
+   "key_slots": [
+    "GEMINI_API_KEY",
+    "GEMINI_API_KEY_2"
+   ],
+   "rpm": 5,
+   "rpd": 20,
+   "tpd": null,
+   "quota_tz": "America/Los_Angeles",
+   "replaces": null,
+   "docs": [
+    "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
+    "https://ai.google.dev/gemini-api/docs/generate-content/whats-new-gemini-3.8"
+   ]
+  }
+ },
+ "determinism": {},
+ "invocations": [
+  {
+   "started_utc": "2026-12-02T09:48:48.511959+00:00",
+   "finished_utc": "2026-12-02T09:49:49.144559+00:00",
+   "models": [
+    "gemini-3.8-flash"
+   ],
+   "summary": {
+    "gemini-3.8-flash": {
+     "model": "gemini-3.8-flash",
+     "planned": 28,
+     "cached": 0,
+     "called": 2,
+     "ok": 0,
+     "truncated": 0,
+     "errors": 2,
+     "attempts": 4,
+     "remaining": 28,
+     "stopped_reason": "daily budget exhausted for all key slots",
+     "notes": []
+    }
+   }
+  },
+  {
+   "started_utc": "2026-12-03T21:27:06.539980+00:00",
+   "finished_utc": "2026-12-03T21:36:13.000816+00:00",
+   "models": [
+    "gemini-3.8-flash"
+   ],
+   "summary": {
+    "gemini-3.8-flash": {
+     "model": "gemini-3.8-flash",
+     "planned": 28,
+     "cached": 0,
+     "called": 10,
+     "ok": 1,
+     "truncated": 0,
+     "errors": 9,
+     "attempts": 19,
+     "remaining": 27,
+     "stopped_reason": "daily budget exhausted for all key slots",
+     "notes": []
+    }
+   }
+  },
+  {
+   "started_utc": "2026-12-04T11:27:30.201349+00:00",
+   "finished_utc": "2026-12-04T12:38:43.380746+00:00",
+   "models": [
+    "gemini-3.8-flash"
+   ],
+   "summary": {
+    "gemini-3.8-flash": {
+     "model": "gemini-3.8-flash",
+     "planned": 28,
+     "cached": 1,
+     "called": 15,
+     "ok": 13,
+     "truncated": 0,
+     "errors": 2,
+     "attempts": 20,
+     "remaining": 14,
+     "stopped_reason": "daily budget exhausted for all key slots",
+     "notes": []
+    }
+   }
+  },
+  {
+   "started_utc": "2026-12-05T13:15:45.762945+00:00",
+   "finished_utc": "2026-12-05T14:08:09.186954+00:00",
+   "models": [
+    "gemini-3.8-flash"
+   ],
+   "summary": {
+    "gemini-3.8-flash": {
+     "model": "gemini-3.8-flash",
+     "planned": 28,
+     "cached": 14,
+     "called": 14,
+     "ok": 14,
+     "truncated": 0,
+     "errors": 0,
+     "attempts": 15,
+     "remaining": 0,
+     "stopped_reason": "",
+     "notes": []
+    }
+   }
+  }
+ ]
+}

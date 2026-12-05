@@ -7,9 +7,9 @@ Everything to paste into the hack2skill form and the PPT template. All numbers c
 
 **Challenges:** Track 2: Visual Problem & Model Evaluation
 
-**Prototype Brief** (997 of 1024 characters):
+**Prototype Brief** (995 of 1024 characters):
 
-Calipers is a verified task factory for a visual skill that matters: measuring an ECG strip. Code draws each strip from a parametric signal, so every answer (rate, PR, QRS, QTc, ST shift, PVC count, calibration traps) is exact by construction. Each task ships only if three independent checks agree: NeuroKit2 re-delineation, re-measurement from the image pixels, and OCR of the printed calibration. Of 128 tasks, 112 passed, and the checks rejected all 472 wrong answer keys in mutation testing. Every model answers each task 10 times, and Wilson intervals certify items HARD, EASY or UNSTABLE. Finding: Gemini 3.5 Flash-Lite counts PVCs (96%) but does not measure small intervals. It answers PR = 160 ms in 97% of runs and QRS = 80 ms in 93%, the textbook normals, whatever the strip shows. 37% of items are UNSTABLE, and 35% of the items a 3-run eval would call failures are not reliably failed. A difficulty dial generates verified tasks at a chosen failure rate. Fully reproducible in Docker.
+Can vision-language models measure an ECG strip, or do they recite? Calipers is a verified task factory that tests this. Code draws each strip from a parametric signal, so every answer (rate, PR, QRS, QTc, ST shift, PVC count, calibration traps) is exact by construction. A task ships only if three independent checks agree: NeuroKit2, pixel re-measurement and OCR of the printed calibration. 112 of 128 tasks passed, and mutation testing rejected all 472 wrong answer keys. Finding: models count PVCs (96%) but do not measure small intervals. Gemini 3.5 Flash-Lite answers PR = 160 ms in 97% of runs and QRS = 80 ms in 93%, the textbook normals, whatever the strip shows. Nemotron 3.5, Qwen 3.8 and the thinking model Gemini 3.8 Flash show the same habit (Gemini 3.8 Flash said 80 ms for every QRS). A 10-run Wilson certificate labels items HARD, EASY or UNSTABLE: 37% are UNSTABLE, and 35% of 3-run "failures" are not reliably failed. Includes a difficulty dial and a Docker rebuild. Cost: ₹0.
 
 **Technology Stack being used** (982 of 1024 characters):
 
